@@ -6,5 +6,17 @@
   --font-body: "Inter", sans-serif;
 
   /* Brand colours */
+  --color-gold: #b8892e;
+  --color-gold-light: #d4a84a;
+
+  --color-forest: #1f3b2d;
+  --color-forest-deep: #16291f;
+
   --color-cream: #f3ece0;
+  --color-onyx: #171717;
+  --color-ink: #2f2f2f;
+  --color-clay: #8a5745;
+
+  /* Letter spacing */
+  --tracking-widest2: 0.18em;
 }
