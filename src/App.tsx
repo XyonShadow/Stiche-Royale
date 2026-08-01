@@ -1,7 +1,10 @@
+import { Routes, Route } from "react-router-dom";
+import Home from "./pages/Home";
+
 export default function App() {
   return (
-    <main className="min-h-screen flex items-center justify-center">
-      <h1 className="text-4xl font-bold">Stiche Royale</h1>
-    </main>
+    <Routes>
+      <Route index element={<Home />} />
+    </Routes>
   );
 }
