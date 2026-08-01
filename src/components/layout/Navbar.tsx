@@ -49,6 +49,27 @@ export default function Navbar() {
     setSearchOpen(false);
   }, [location.pathname]);
 
+  // Lock page scroll behind open overlays on small screens (<640px)
+  useEffect(() => {
+    const isMobile = window.innerWidth < 640;
+    const locked = (open || searchOpen) && isMobile;
+
+    document.body.style.overflow = locked ? "hidden" : "";
+
+    // escape key closes overlays
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setOpen(false);
+      setSearchOpen(false);
+    };
+
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [open, searchOpen]);
+
   // Focus the search input once the slide-down transition has settled
   useEffect(() => {
     if (!searchOpen) return;
@@ -82,6 +103,20 @@ export default function Navbar() {
             onClick={openMenu}
           >
             <Menu size={20} className={solidNav ? "text-ink hover:text-gold/40" : "text-cream hover:text-clay/80"} strokeWidth={1.25}/>
+          </button>
+
+          <button
+            aria-label="Open search"
+            aria-expanded={searchOpen}
+            aria-controls="search-overlay"
+            onClick={openSearch}
+            className="sm:hidden"
+          >
+            <Search
+              size={19}
+              className={solidNav ? "text-ink" : "text-cream"}
+              strokeWidth={1.25}
+            />
           </button>
         </div>
 
