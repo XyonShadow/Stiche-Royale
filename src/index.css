@@ -1,1 +1,10 @@
 @import "tailwindcss";
+
+@theme {
+  /* Fonts */
+  --font-display: "Playfair Display", serif;
+  --font-body: "Inter", sans-serif;
+
+  /* Brand colours */
+  --color-cream: #f3ece0;
+}
