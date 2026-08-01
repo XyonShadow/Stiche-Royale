@@ -16,13 +16,16 @@ const NAV_ITEMS: NavItem[] = [
   { label: "Journal", to: "/journal" },
 ];
 
+const POPULAR_SEARCHES = ["Native", "Surprise", "Ankara", "Bridal"];
+
 export default function Navbar() {
   const location = useLocation();
 
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
 
-  // Prevent menu from auto-closing on initial page load
+  const searchInputRef = useRef<HTMLInputElement>(null);
   const initialRef = useRef(true);
 
   const solidNav = scrolled || location.pathname !== "/";
@@ -43,10 +46,23 @@ export default function Navbar() {
     }
 
     setOpen(false);
+    setSearchOpen(false);
   }, [location.pathname]);
+
+  // Focus the search input once the slide-down transition has settled
+  useEffect(() => {
+    if (!searchOpen) return;
+    const t = setTimeout(() => searchInputRef.current?.focus(), 350);
+    return () => clearTimeout(t);
+  }, [searchOpen]);
 
   function openMenu() {
     setOpen(true);
+  }
+
+  function openSearch() {
+    setOpen(false);
+    setSearchOpen(true);
   }
 
   return (
@@ -65,7 +81,7 @@ export default function Navbar() {
             aria-controls="toggle-menu"
             onClick={openMenu}
           >
-            <Menu size={20} className={solidNav ? "text-ink" : "text-cream"} strokeWidth={1.25}/>
+            <Menu size={20} className={solidNav ? "text-ink hover:text-gold/40" : "text-cream hover:text-clay/80"} strokeWidth={1.25}/>
           </button>
         </div>
 
@@ -88,15 +104,29 @@ export default function Navbar() {
           </span>
         </Link>
 
-        <div className="flex items-center gap-4">
-          <button aria-label="Search">
-            <Search size={18} strokeWidth={1.5} className={solidNav ? "text-ink" : "text-cream"} />
+        <div className="flex items-center gap-6">
+          <button aria-label="Open search" onClick={openSearch} className="hidden sm:block">
+            <Search size={18} strokeWidth={1.5} className={clsx(
+              "transition-all duration-300 group-hover:scale-110",
+              solidNav ? "text-ink hover:text-gold/40" : "text-cream hover:text-clay/80"
+            )} />
           </button>
+
           <button aria-label="Account">
-            <User size={18} strokeWidth={1.5} className={solidNav ? "text-ink" : "text-cream"}/>
+            <User size={18} strokeWidth={1.5} className={clsx(
+              "transition-all duration-300 group-hover:scale-110",
+              solidNav ? "text-ink hover:text-gold/40" : "text-cream hover:text-clay/80"
+            )} />
           </button>
-          <button aria-label={"Shopping bag"}>
-            <ShoppingBag size={18} strokeWidth={1.5} className={solidNav ? "text-ink" : "text-cream"}/>
+
+          <button
+            aria-label={"Shopping bag"}
+            className="flex items-center gap-1.5"
+          >
+            <ShoppingBag size={18} strokeWidth={1.5} className={clsx(
+              "transition-all duration-300 group-hover:scale-110",
+              solidNav ? "text-ink hover:text-gold/40" : "text-cream hover:text-clay/80"
+            )} />
           </button>
         </div>
       </nav>
@@ -199,6 +229,68 @@ export default function Navbar() {
             <Phone size={15} strokeWidth={1.25} />
             Contact
           </button>
+        </div>
+      </div>
+    </div>
+  
+    {/* Search overlay - slides down from the top */}
+    <div
+      aria-hidden="true"
+      onClick={() => setSearchOpen(false)}
+      className={clsx(
+        "fixed inset-0 z-40 bg-onyx/50 backdrop-blur-[2px] transition-opacity duration-500 ease-out",
+        searchOpen ? "opacity-100" : "pointer-events-none opacity-0"
+      )}
+    />
+    <div
+      id="search-overlay"
+      role="dialog"
+      aria-modal="true"
+      className={clsx(
+        "fixed inset-x-0 top-0 z-50 bg-cream transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
+        searchOpen ? "translate-y-0" : "pointer-events-none -translate-y-full"
+      )}
+    >
+      <div className="mx-auto max-w-350 px-6 py-6 lg:px-12">
+        <div className="flex items-center justify-between">
+          <span className="text-[11px] uppercase tracking-widest2 text-ink/50">
+            Search
+          </span>
+          <button
+            aria-label="Close search"
+            onClick={() => setSearchOpen(false)}
+            className="group flex h-9 w-9 items-center justify-center rounded-full border border-ink/15 transition-colors duration-300 hover:border-ink"
+          >
+            <X
+              size={16}
+              className="text-ink transition-transform duration-300 group-hover:rotate-90"
+              strokeWidth={1.25}
+            />
+          </button>
+        </div>
+
+        <div className="mt-6 flex items-center gap-3 border-b border-ink/20 pb-3">
+          <Search size={18} strokeWidth={1.25} className="text-ink/40" />
+          <input
+            ref={searchInputRef}
+            type="text"
+            placeholder="Search products, collections..."
+            className="w-full bg-transparent font-display text-xl font- placeholder:text-ink/30 focus:outline-none"
+          />
+        </div>
+
+        <div className="mt-6 flex flex-wrap items-center gap-3">
+          <span className="text-[10px] uppercase tracking-widest2 text-ink/40">
+            Popular
+          </span>
+          {POPULAR_SEARCHES.map((item) => (
+            <button
+              key={item}
+              className="border border-ink/15 px-3 py-1 text-[12px] text-ink/70 transition-colors hover:border-ink hover:text-ink"
+            >
+              {item}
+            </button>
+          ))}
         </div>
       </div>
     </div>
