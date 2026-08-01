@@ -1,6 +1,6 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Search, User, ShoppingBag, } from "lucide-react";
+import { Search, User, ShoppingBag, Menu, X, Phone } from "lucide-react";
 import clsx from "clsx";
 
 type NavItem = {
@@ -20,6 +20,10 @@ export default function Navbar() {
   const location = useLocation();
 
   const [scrolled, setScrolled] = useState(false);
+  const [open, setOpen] = useState(false);
+
+  // Prevent menu from auto-closing on initial page load
+  const initialRef = useRef(true);
 
   const solidNav = scrolled || location.pathname !== "/";
 
@@ -31,23 +35,38 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  // Close menu only when location changes after mount
+  useEffect(() => {
+    if (initialRef.current) {
+      initialRef.current = false;
+      return;
+    }
+
+    setOpen(false);
+  }, [location.pathname]);
+
+  function openMenu() {
+    setOpen(true);
+  }
+
   return (
+    <>
     <header
       className={clsx(
-        "fixed inset-x-0 top-0 z-50 transition-all duration-500",
+        "fixed inset-x-0 top-0 z-40 transition-all duration-500",
         solidNav ? "border-b border-ink/10 bg-cream/98 py-4 backdrop-blur" : "bg-transparent py-6"
       )}
     >
       <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5">
-
-        <div className="flex items-center gap-8">
-          {
-            NAV_ITEMS.map(({ to, label }) => (
-              <Link key={label} to={to}>
-                {label}
-              </Link>
-            ))
-          }
+         <div className="flex items-center gap-4">
+          <button
+            aria-label="Open menu"
+            aria-expanded={open}
+            aria-controls="toggle-menu"
+            onClick={openMenu}
+          >
+            <Menu size={20} className={solidNav ? "text-ink" : "text-cream"} strokeWidth={1.25}/>
+          </button>
         </div>
 
         <Link to="/" className="flex flex-col items-center">
@@ -82,5 +101,107 @@ export default function Navbar() {
         </div>
       </nav>
     </header>
+
+    {/* Dimmed backdrop */}
+    <div
+      aria-hidden="true"
+      onClick={() => setOpen(false)}
+      className={clsx(
+        "fixed inset-0 z-40 bg-onyx/50 backdrop-blur-[3px] transition-opacity duration-500 ease-out",
+        open ? "opacity-100" : "pointer-events-none opacity-0"
+      )}
+    />
+    
+    <div
+      id="main-menu"
+      role="dialog"
+      aria-modal="true"
+      className={clsx(
+        "fixed inset-y-0 left-0 z-50 w-full overflow-hidden bg-onyx transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] sm:w-120",
+        open
+          ? "translate-x-0"
+          : "pointer-events-none -translate-x-full"
+      )}
+    >
+      {/* Background layer */}
+      <div className="grain-overlay" />
+      <img
+        src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=900&q=60"
+        alt=""
+        aria-hidden="true"
+        className="absolute inset-0 h-full w-full object-cover opacity-[0.16]"
+      />
+      <div className="absolute inset-0 bg-linear-to-b from-onyx/40 via-onyx/90 to-onyx" />
+
+      {/* Content */}
+      <div className="relative flex h-full flex-col">
+        <div
+          className={clsx(
+            "flex shrink-0 items-center justify-between border-b border-cream/10 px-6 py-6 transition-all duration-500 ease-out",
+            open ? "translate-y-0 opacity-100" : "-translate-y-2 opacity-0"
+          )}
+          style={{ transitionDelay: open ? "80ms" : "0ms" }}
+        >
+          <span className="font-display text-xl font-light tracking-[0.2em] text-cream">
+            STICHE ROYALE
+          </span>
+          <button
+            aria-label="Close menu"
+            onClick={() => setOpen(false)}
+            className="group flex h-9 w-9 items-center justify-center rounded-full border border-cream/20 transition-colors duration-300 hover:border-gold-light"
+          >
+            <X
+              size={16}
+              className="text-cream transition-transform duration-300 group-hover:rotate-90"
+              strokeWidth={1.25}
+            />
+          </button>
+        </div>
+
+        {/* Nav links */}
+        <nav className="my-auto flex flex-col gap-3 px-8">
+          {NAV_ITEMS.map((link, i) => (
+            <Link
+              key={link.to}
+              to={link.to}
+              style={{
+                transitionDelay: open ? `${i * 60 + 120}ms` : "0ms",
+              }}
+              className={clsx(
+                "group flex items-center justify-between border-b border-cream/10 py-5 transition-all duration-500",
+                open ? "translate-x-0 opacity-100" : "translate-x-8 opacity-0"
+              )}
+            >
+              <span className="font-display text-3xl font-light tracking-[0.14em] text-cream transition-all duration-300 group-hover:translate-x-2 group-hover:text-gold-light">
+                {link.label}
+              </span>
+
+              <span className="translate-x-2 opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100">
+                →
+              </span>
+            </Link>
+          ))}
+        </nav>
+
+        <div
+          className={clsx(
+            "flex shrink-0 gap-8 border-t border-cream/10 px-6 py-6 transition-all duration-500 ease-out justify-between",
+            open ? "translate-y-0 opacity-100" : "translate-y-2 opacity-0"
+          )}
+          style={{ transitionDelay: open ? "420ms" : "0ms" }}
+        >
+          <button className="flex items-center gap-2 text-[11px] uppercase tracking-widest2 text-cream/70 transition-colors hover:text-gold-light">
+            <User size={15} strokeWidth={1.25} />
+            Account
+          </button>
+
+          <button className="flex items-center gap-2 text-[11px] uppercase tracking-widest2 text-cream/70 transition-colors hover:text-gold-light">
+            <Phone size={15} strokeWidth={1.25} />
+            Contact
+          </button>
+        </div>
+      </div>
+    </div>
+    </>
   );
 }
