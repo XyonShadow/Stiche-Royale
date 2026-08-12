@@ -1,11 +1,9 @@
 @import "tailwindcss";
 
 @theme {
-  /* Fonts */
   --font-display: "Playfair Display", serif;
   --font-body: "Inter", sans-serif;
 
-  /* Brand colours */
   --color-gold: #b8892e;
   --color-gold-light: #d4a84a;
 
@@ -17,6 +15,118 @@
   --color-ink: #2f2f2f;
   --color-clay: #8a5745;
 
-  /* Letter spacing */
   --tracking-widest2: 0.18em;
+}
+
+button {
+  cursor: pointer;
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(32px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-body);
+    background: var(--color-cream);
+    color: var(--color-ink);
+  }
+
+  ::selection {
+    background: var(--color-gold);
+    color: var(--color-cream);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* Custom components */
+.eyebrow {
+  @apply inline-flex items-center gap-3 text-[11px] font-medium uppercase;
+  color: var(--color-gold-light);
+  letter-spacing: var(--tracking-widest2);
+}
+
+.eyebrow::before {
+  content: "";
+  display: block;
+  width: 25px;
+  height: 1px;
+  background: currentColor;
+}
+
+.btn-gold {
+  @apply inline-flex items-center justify-center gap-2 px-8 py-3.5 text-[13px] font-medium uppercase transition-all duration-500;
+  background: var(--color-gold);
+  color: var(--color-onyx);
+  letter-spacing: var(--tracking-widest2);
+}
+
+.btn-gold:hover {
+  background: var(--color-gold-light);
+  transform: translateY(-1px);
+}
+
+.btn-light {
+  @apply inline-flex items-center justify-center gap-2 px-8 py-3.5 text-[13px] font-medium uppercase transition-all duration-500;
+  border: 1px solid rgb(243 236 224 / 30%);
+  color: var(--color-cream);
+  letter-spacing: var(--tracking-widest2);
+}
+
+.btn-light:hover {
+  border-color: var(--color-cream);
+  background: var(--color-cream);
+  color: var(--color-ink);
+  transform: translateY(-1px);
+}
+
+.grain-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background-image: url("/grain.svg");
+  background-size: cover;
+  opacity: 0.8;
+  pointer-events: none;
+  mix-blend-mode: overlay;
+}
+
+.animate-reveal {
+  animation: reveal 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
