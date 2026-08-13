@@ -59,6 +59,45 @@ export const newArrivals: Product[] = [
   },
 ];
 
+export const bestSellers: Product[] = [
+  {
+    id: "bs-1",
+    name: "Hendrix Two-Piece Suit",
+    category: "Men - Suiting",
+    price: 132000,
+    image: img("photo-1622497170185-5d668f816a56"),
+    imageAlt: "",
+    tag: "Best Seller",
+  },
+  {
+    id: "bs-2",
+    name: "Elowen Floral Coat",
+    category: "Women - Outerwear",
+    price: 176000,
+    image: img("photo-1564485377539-4af72d1f6a2f"),
+    imageAlt: "",
+    tag: "Best Seller",
+  },
+  {
+    id: "bs-3",
+    name: "Dorian Crewneck Essential",
+    category: "Men - Basics",
+    price: 158000,
+    image: img("photo-1622519407650-3df9883f76a5"),
+    imageAlt: "",
+    tag: "Best Seller",
+  },
+  {
+    id: "bs-4",
+    name: "Camille Knit Set",
+    category: "Women - Contemporary",
+    price: 168000,
+    image: img("photo-1508853363419-a9263d752c59"),
+    imageAlt: "",
+    tag: "Best Seller",
+  },
+];
+
 export const featuredCollections = [
   {
     id: "fc-1",

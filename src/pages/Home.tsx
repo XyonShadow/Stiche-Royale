@@ -3,6 +3,7 @@ import CategoryGrid from "../components/CategoryGrid";
 import FeaturedCollections from "../components/FeaturedCollections";
 import NewArrivals from "../components/NewArrivals";
 import PromoBanner from "../components/PromoBanner";
+import BestSellers from "../components/BestSellers";
 
 export default function Home() {
   return (
@@ -12,6 +13,7 @@ export default function Home() {
       <FeaturedCollections />
       <NewArrivals />
       <PromoBanner />
+      <BestSellers />
     </>
   );
 }
