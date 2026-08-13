@@ -1,3 +1,13 @@
+export type Product = {
+  id: string;
+  name: string;
+  category: string;
+  price: number;
+  image: string;
+  imageAlt: string;
+  tag?: "New" | "Best Seller" | "Limited";
+};
+
 export type CategoryId = "cat-men" | "cat-women" | "cat-native" | "cat-custom";
 
 type Category = {
