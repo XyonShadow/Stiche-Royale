@@ -20,6 +20,45 @@ type Category = {
 
 const img = (id: string) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=900&q=80`;
 
+export const newArrivals: Product[] = [
+  {
+    id: "na-1",
+    name: "Sterling Wool Overcoat",
+    category: "Men - Outerwear",
+    price: 285000,
+    image: img("photo-1618886614638-80e3c103d31a"),
+    imageAlt: "",
+    tag: "New",
+  },
+  {
+    id: "na-2",
+    name: "Aria Draped Column Gown",
+    category: "Women - Gowns",
+    price: 195000,
+    image: img("photo-1568252542512-9fe8fe9c87bb"),
+    imageAlt: "",
+    tag: "New",
+  },
+  {
+    id: "na-3",
+    name: "Marchetti Tailored Suit",
+    category: "Men - Suiting",
+    price: 148000,
+    image: img("photo-1617137968427-85924c800a22"),
+    imageAlt: "",
+    tag: "New",
+  },
+  {
+    id: "na-4",
+    name: "Noor Structured Blazer",
+    category: "Women - Outerwear",
+    price: 240000,
+    image: img("photo-1571513722275-4b41940f54b8"),
+    imageAlt: "",
+    tag: "New",
+  },
+];
+
 export const featuredCollections = [
   {
     id: "fc-1",
