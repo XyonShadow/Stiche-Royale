@@ -111,6 +111,22 @@ button {
   background: currentColor;
 }
 
+.btn-outline-light {
+  @apply inline-flex items-center justify-center gap-2 px-8 py-3.5 text-[13px] font-medium uppercase transition-all duration-500;
+  border: 1px solid rgb(255 255 255 / 40%);
+  color: var(--color-cream);
+  letter-spacing: var(--tracking-widest2);
+  background: rgb(255 255 255 / 10%);
+  backdrop-filter: blur(4px);
+}
+
+.btn-outline-light:hover {
+  background: var(--color-gold);
+  color: var(--color-ink);
+  border-color: var(--color-cream);
+  transform: translateY(-1px);
+}
+
 .btn-gold {
   @apply inline-flex items-center justify-center gap-2 px-8 py-3.5 text-[13px] font-medium uppercase transition-all duration-500;
   background: var(--color-gold);
