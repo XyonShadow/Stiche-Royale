@@ -10,6 +10,30 @@ type Category = {
 
 const img = (id: string) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=900&q=80`;
 
+export const featuredCollections = [
+  {
+    id: "fc-1",
+    name: "New Season",
+    description: "New cuts and textures for the season ahead.",
+    image: img("photo-1526510747491-58f928ec870f"),
+    imageAlt: "Model wearing contemporary fashion",
+  },
+  {
+    id: "fc-2",
+    name: "The Classics",
+    description: "Well-cut pieces you'll come back to again and again.",
+    image: img("photo-1770529933718-0086058fef64"),
+    imageAlt: "Model wearing refined tailored clothing",
+  },
+  {
+    id: "fc-3",
+    name: "Occasion",
+    description: "For weddings, celebrations, and nights worth dressing for.",
+    image: img("photo-1568251188392-ae32f898cb3b"),
+    imageAlt: "Woman wearing elegant occasion wear",
+  },
+];
+
 export const categories : Category[] = [
   {
     id: "cat-men",
