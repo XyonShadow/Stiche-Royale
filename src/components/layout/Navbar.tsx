@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Search, User, ShoppingBag, Menu, X, Phone } from "lucide-react";
+import { Search, User, ShoppingBag, Menu, X, Phone, ArrowRight } from "lucide-react";
 import clsx from "clsx";
 
 type NavItem = {
@@ -78,6 +78,7 @@ export default function Navbar() {
   }, [searchOpen]);
 
   function openMenu() {
+    setSearchOpen(false);
     setOpen(true);
   }
 
@@ -225,27 +226,45 @@ export default function Navbar() {
 
         {/* Nav links */}
         <nav className="my-auto flex flex-col gap-3 px-8">
-          {NAV_ITEMS.map((link, i) => (
-            <Link
-              key={link.to}
-              to={link.to}
-              style={{
-                transitionDelay: open ? `${i * 60 + 120}ms` : "0ms",
-              }}
-              className={clsx(
-                "group flex items-center justify-between border-b border-cream/10 py-5 transition-all duration-500",
-                open ? "translate-x-0 opacity-100" : "translate-x-8 opacity-0"
-              )}
-            >
-              <span className="font-display text-3xl font-light tracking-[0.14em] text-cream transition-all duration-300 group-hover:translate-x-2 group-hover:text-gold-light">
-                {link.label}
-              </span>
+          {NAV_ITEMS.map((link, i) => {
+            const active = location.pathname === link.to;
 
-              <span className="translate-x-2 opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100">
-                →
-              </span>
-            </Link>
-          ))}
+            return (
+              <Link
+                key={link.to}
+                to={link.to}
+                style={{ transitionDelay: open ? `${i * 60 + 120}ms` : "0ms" }}
+                aria-current={active ? "page" : undefined}
+                className={clsx(
+                  "group flex items-center justify-between border-b py-5 transition-all duration-500",
+                  open ? "translate-x-0 opacity-100" : "translate-x-8 opacity-0",
+                  active ? "border-gold-light/40" : "border-cream/10"
+                )}
+              >
+                <span
+                  className={clsx(
+                    "font-display text-3xl font-light tracking-[0.14em] transition-all duration-300",
+                    active
+                      ? "text-gold-light"
+                      : "text-cream group-hover:translate-x-2 group-hover:text-gold-light"
+                  )}
+                >
+                  {link.label}
+                </span>
+
+                <span
+                  className={clsx(
+                    "transition-all duration-300",
+                    active
+                      ? "translate-x-0 opacity-100"
+                      : "translate-x-2 opacity-0 group-hover:translate-x-0 group-hover:opacity-100"
+                  )}
+                >
+                  <ArrowRight size={20} className="text-gold-light"/>
+                </span>
+              </Link>
+            );
+          })}
         </nav>
 
         <div
@@ -310,7 +329,7 @@ export default function Navbar() {
             ref={searchInputRef}
             type="text"
             placeholder="Search products, collections..."
-            className="w-full bg-transparent font-display text-xl font- placeholder:text-ink/30 focus:outline-none"
+            className="w-full bg-transparent font-display text-xl placeholder:text-ink/30 focus:outline-none"
           />
         </div>
 

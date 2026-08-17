@@ -111,6 +111,32 @@ button {
   background: currentColor;
 }
 
+.btn-primary {
+  @apply inline-flex items-center justify-center gap-2 px-8 py-3.5 text-[13px] font-medium uppercase transition-all duration-500;
+  background: var(--color-forest);
+  color: var(--color-cream);
+  letter-spacing: var(--tracking-widest2);
+}
+
+.btn-primary:hover {
+  background: var(--color-forest-deep);
+  transform: translateY(-1px);
+}
+
+.btn-outline {
+  @apply inline-flex items-center justify-center gap-2 px-8 py-3.5 text-[13px] font-medium uppercase transition-all duration-500;
+  border: 1px solid rgb(47 47 47 / 25%);
+  color: var(--color-ink);
+  letter-spacing: var(--tracking-widest2);
+}
+
+.btn-outline:hover {
+  background: var(--color-ink);
+  color: var(--color-cream);
+  border-color: var(--color-ink);
+  transform: translateY(-1px);
+}
+
 .btn-outline-light {
   @apply inline-flex items-center justify-center gap-2 px-8 py-3.5 text-[13px] font-medium uppercase transition-all duration-500;
   border: 1px solid rgb(255 255 255 / 40%);
