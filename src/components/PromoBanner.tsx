@@ -27,7 +27,7 @@ export default function PromoBanner() {
             </p>
 
             <div className="mt-8">
-              <Link to="/shop/collections" className="btn-outline-light">
+              <Link to="/collections" className="btn-outline-light">
                 <span>Explore Collections</span>
                 <ArrowRight size={14} className="transition-transform duration-300 group-hover:translate-x-1" />
               </Link>

@@ -25,7 +25,7 @@ export default function CategoryGrid() {
             delay={i * 100}
             className={cat.gridClass || undefined}
           >
-            <Link to={`/shop/${cat.id.replace("cat-", "")}`} className="group relative block h-full min-h-70 overflow-hidden bg-onyx">
+            <Link to={cat.to} className="group relative block h-full min-h-70 overflow-hidden bg-onyx">
               <img
                 src={cat.image}
                 alt={cat.imageAlt}

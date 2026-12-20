@@ -12,7 +12,7 @@ export default function Newsletter() {
   }
 
   return (
-    <section className="relative overflow-hidden bg-forest-deep py-24">
+    <section className="relative overflow-hidden bg-royal-deep py-24">
       <div className="grain-overlay" />
       <div className="relative mx-auto max-w-2xl px-6 text-center lg:px-12">
         <Reveal>

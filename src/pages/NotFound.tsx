@@ -1,6 +1,8 @@
 import { Link } from "react-router-dom";
+import { usePageTitle } from "../hooks/usePageTitle";
 
 export default function NotFound() {
+  usePageTitle("Page not found");
   return (
     <div className="flex min-h-[70vh] flex-col items-center justify-center px-6 pt-20 text-center">
       <span className="eyebrow justify-center">404</span>
@@ -11,9 +13,10 @@ export default function NotFound() {
         The page you're looking for might have been moved, but there's more to discover. Let&rsquo;s get
         you back to the collection.
       </p>
-      <Link to="/" className="btn-primary mt-8">
-        Back to Home
-      </Link>
+      <div className="mt-8 flex flex-wrap justify-center gap-4">
+        <Link to="/" className="btn-primary">Back to Home</Link>
+        <Link to="/collections" className="btn-ghost-purple">Browse collections</Link>
+      </div>
     </div>
   );
 }

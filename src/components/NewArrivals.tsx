@@ -13,7 +13,7 @@ export default function NewArrivals() {
 
         <Link
           to="/shop/new"
-          className="inline-flex items-center gap-2 text-[12px] uppercase tracking-widest2 text-ink/70 transition-colors hover:text-clay"
+          className="inline-flex items-center gap-2 text-[12px] uppercase tracking-widest2 text-ink/70 transition-colors hover:text-royal"
         >
           View all <ArrowRight size={16} />
         </Link>

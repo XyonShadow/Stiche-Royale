@@ -1,7 +1,9 @@
-import { useState, useEffect, useRef } from "react";
-import { Link, useLocation } from "react-router-dom";
-import { Search, User, ShoppingBag, Menu, X, Phone, ArrowRight } from "lucide-react";
+import { useState, useEffect, useRef, type FormEvent } from "react";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import { Search, User, ShoppingBag, Menu, X, Phone, ArrowRight, Heart } from "lucide-react";
 import clsx from "clsx";
+import Logo from "../Logo";
+import { useShop } from "../../context/shop-context";
 
 type NavItem = {
   to: string;
@@ -11,19 +13,24 @@ type NavItem = {
 const NAV_ITEMS: NavItem[] = [
   { label: "Men", to: "/shop/men" },
   { label: "Women", to: "/shop/women" },
-  { label: "Collections", to: "/shop/collections" },
+  { label: "Native", to: "/shop/native" },
+  { label: "Collections", to: "/collections" },
+  { label: "Bespoke", to: "/bespoke" },
   { label: "Our Story", to: "/about" },
   { label: "Journal", to: "/journal" },
 ];
 
-const POPULAR_SEARCHES = ["Native", "Surprise", "Ankara", "Bridal"];
+const POPULAR_SEARCHES = ["Suit", "Gown", "Coat", "Knit"];
 
 export default function Navbar() {
   const location = useLocation();
+  const navigate = useNavigate();
+  const { count, wishlist } = useShop();
 
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
+  const [query, setQuery] = useState("");
 
   const searchInputRef = useRef<HTMLInputElement>(null);
   const initialRef = useRef(true);
@@ -87,23 +94,44 @@ export default function Navbar() {
     setSearchOpen(true);
   }
 
+  function runSearch(term: string) {
+    const q = term.trim();
+    if (!q) return;
+    setSearchOpen(false);
+    setQuery("");
+    navigate(`/search?q=${encodeURIComponent(q)}`);
+  }
+
+  function handleSearchSubmit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    runSearch(query);
+  }
+
+  const iconClass = clsx(
+    "transition-all duration-300",
+    solidNav ? "text-ink hover:text-royal" : "text-cream hover:text-gold-light",
+  );
+
+  const badgeClass =
+    "absolute -right-2 -top-2 flex h-4 min-w-4 items-center justify-center rounded-full bg-royal px-1 text-[10px] font-medium leading-none text-cream";
+
   return (
     <>
     <header
       className={clsx(
         "fixed inset-x-0 top-0 z-40 transition-all duration-500",
-        solidNav ? "border-b border-ink/10 bg-cream/98 py-4 backdrop-blur" : "bg-transparent py-6"
+        solidNav ? "border-b border-ink/10 bg-cream/98 py-2 backdrop-blur" : "bg-transparent py-4"
       )}
     >
-      <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5">
+      <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-3">
          <div className="flex items-center gap-4">
           <button
             aria-label="Open menu"
             aria-expanded={open}
-            aria-controls="toggle-menu"
+            aria-controls="main-menu"
             onClick={openMenu}
           >
-            <Menu size={20} className={solidNav ? "text-ink hover:text-gold/40" : "text-cream hover:text-clay/80"} strokeWidth={1.25}/>
+            <Menu size={20} className={iconClass} strokeWidth={1.25}/>
           </button>
 
           <button
@@ -113,57 +141,40 @@ export default function Navbar() {
             onClick={openSearch}
             className="sm:hidden"
           >
-            <Search
-              size={19}
-              className={solidNav ? "text-ink" : "text-cream"}
-              strokeWidth={1.25}
-            />
+            <Search size={19} className={iconClass} strokeWidth={1.25} />
           </button>
         </div>
 
-        <Link to="/" className="flex flex-col items-center">
+        <Link to="/" aria-label="Stiche Royale home" className="flex flex-col items-center">
+          <Logo tone={solidNav ? "dark" : "light"} />
           <span
             className={clsx(
-              "font-display text-[26px] font-light tracking-[0.2em] transition-colors duration-300",
-              solidNav ? "text-ink" : "text-cream"
+              "mt-1 hidden h-3 text-[9px] uppercase tracking-widest2 transition-opacity duration-500 sm:block",
+              solidNav ? "text-ink/40 opacity-100" : "text-cream/60 opacity-0"
             )}
           >
-            STICHE ROYALE
-          </span>
-          <span 
-            className={clsx(
-              "mt-1 h-3 text-[9px] uppercase tracking-widest2 transition-opacity duration-500",
-              solidNav ? "text-ink/40" : "text-cream/60", solidNav ? "opacity-100" : "opacity-0"
-            )}
-          >
-            Kano &mdash; Nigeria 
+            Kano &mdash; Nigeria
           </span>
         </Link>
 
-        <div className="flex items-center gap-6">
+        <div className="flex items-center gap-5 sm:gap-6">
           <button aria-label="Open search" onClick={openSearch} className="hidden sm:block">
-            <Search size={18} strokeWidth={1.5} className={clsx(
-              "transition-all duration-300 group-hover:scale-110",
-              solidNav ? "text-ink hover:text-gold/40" : "text-cream hover:text-clay/80"
-            )} />
+            <Search size={18} strokeWidth={1.5} className={iconClass} />
           </button>
 
-          <button aria-label="Account">
-            <User size={18} strokeWidth={1.5} className={clsx(
-              "transition-all duration-300 group-hover:scale-110",
-              solidNav ? "text-ink hover:text-gold/40" : "text-cream hover:text-clay/80"
-            )} />
-          </button>
+          <Link to="/account" aria-label="Account" className="hidden sm:block">
+            <User size={18} strokeWidth={1.5} className={iconClass} />
+          </Link>
 
-          <button
-            aria-label={"Shopping bag"}
-            className="flex items-center gap-1.5"
-          >
-            <ShoppingBag size={18} strokeWidth={1.5} className={clsx(
-              "transition-all duration-300 group-hover:scale-110",
-              solidNav ? "text-ink hover:text-gold/40" : "text-cream hover:text-clay/80"
-            )} />
-          </button>
+          <Link to="/wishlist" aria-label={`Wishlist, ${wishlist.length} items`} className="relative">
+            <Heart size={18} strokeWidth={1.5} className={iconClass} />
+            {wishlist.length > 0 && <span className={badgeClass}>{wishlist.length}</span>}
+          </Link>
+
+          <Link to="/cart" aria-label={`Shopping bag, ${count} items`} className="relative">
+            <ShoppingBag size={18} strokeWidth={1.5} className={iconClass} />
+            {count > 0 && <span className={badgeClass}>{count}</span>}
+          </Link>
         </div>
       </nav>
     </header>
@@ -177,11 +188,12 @@ export default function Navbar() {
         open ? "opacity-100" : "pointer-events-none opacity-0"
       )}
     />
-    
+
     <div
       id="main-menu"
       role="dialog"
       aria-modal="true"
+      aria-label="Main menu"
       className={clsx(
         "fixed inset-y-0 left-0 z-50 w-full overflow-hidden bg-onyx transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] sm:w-120",
         open
@@ -197,7 +209,7 @@ export default function Navbar() {
         aria-hidden="true"
         className="absolute inset-0 h-full w-full object-cover opacity-[0.16]"
       />
-      <div className="absolute inset-0 bg-linear-to-b from-onyx/40 via-onyx/90 to-onyx" />
+      <div className="absolute inset-0 bg-linear-to-b from-royal-deep/50 via-onyx/90 to-onyx" />
 
       {/* Content */}
       <div className="relative flex h-full flex-col">
@@ -208,9 +220,7 @@ export default function Navbar() {
           )}
           style={{ transitionDelay: open ? "80ms" : "0ms" }}
         >
-          <span className="font-display text-xl font-light tracking-[0.2em] text-cream">
-            STICHE ROYALE
-          </span>
+          <Logo tone="light" className="[&_span:last-child]:text-xl" />
           <button
             aria-label="Close menu"
             onClick={() => setOpen(false)}
@@ -225,7 +235,7 @@ export default function Navbar() {
         </div>
 
         {/* Nav links */}
-        <nav className="my-auto flex flex-col gap-3 px-8">
+        <nav className="my-auto flex flex-col gap-1 overflow-y-auto px-8 py-4">
           {NAV_ITEMS.map((link, i) => {
             const active = location.pathname === link.to;
 
@@ -233,17 +243,17 @@ export default function Navbar() {
               <Link
                 key={link.to}
                 to={link.to}
-                style={{ transitionDelay: open ? `${i * 60 + 120}ms` : "0ms" }}
+                style={{ transitionDelay: open ? `${i * 50 + 120}ms` : "0ms" }}
                 aria-current={active ? "page" : undefined}
                 className={clsx(
-                  "group flex items-center justify-between border-b py-5 transition-all duration-500",
+                  "group flex items-center justify-between border-b py-4 transition-all duration-500",
                   open ? "translate-x-0 opacity-100" : "translate-x-8 opacity-0",
                   active ? "border-gold-light/40" : "border-cream/10"
                 )}
               >
                 <span
                   className={clsx(
-                    "font-display text-3xl font-light tracking-[0.14em] transition-all duration-300",
+                    "font-display text-2xl font-light tracking-[0.14em] transition-all duration-300 sm:text-3xl",
                     active
                       ? "text-gold-light"
                       : "text-cream group-hover:translate-x-2 group-hover:text-gold-light"
@@ -269,24 +279,30 @@ export default function Navbar() {
 
         <div
           className={clsx(
-            "flex shrink-0 gap-8 border-t border-cream/10 px-6 py-6 transition-all duration-500 ease-out justify-between",
+            "flex shrink-0 justify-between gap-8 border-t border-cream/10 px-6 py-6 transition-all duration-500 ease-out",
             open ? "translate-y-0 opacity-100" : "translate-y-2 opacity-0"
           )}
           style={{ transitionDelay: open ? "420ms" : "0ms" }}
         >
-          <button className="flex items-center gap-2 text-[11px] uppercase tracking-widest2 text-cream/70 transition-colors hover:text-gold-light">
+          <Link
+            to="/account"
+            className="flex items-center gap-2 text-[11px] uppercase tracking-widest2 text-cream/70 transition-colors hover:text-gold-light"
+          >
             <User size={15} strokeWidth={1.25} />
             Account
-          </button>
+          </Link>
 
-          <button className="flex items-center gap-2 text-[11px] uppercase tracking-widest2 text-cream/70 transition-colors hover:text-gold-light">
+          <Link
+            to="/contact"
+            className="flex items-center gap-2 text-[11px] uppercase tracking-widest2 text-cream/70 transition-colors hover:text-gold-light"
+          >
             <Phone size={15} strokeWidth={1.25} />
             Contact
-          </button>
+          </Link>
         </div>
       </div>
     </div>
-  
+
     {/* Search overlay - slides down from the top */}
     <div
       aria-hidden="true"
@@ -300,6 +316,7 @@ export default function Navbar() {
       id="search-overlay"
       role="dialog"
       aria-modal="true"
+      aria-label="Search"
       className={clsx(
         "fixed inset-x-0 top-0 z-50 bg-cream transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
         searchOpen ? "translate-y-0" : "pointer-events-none -translate-y-full"
@@ -323,15 +340,22 @@ export default function Navbar() {
           </button>
         </div>
 
-        <div className="mt-6 flex items-center gap-3 border-b border-ink/20 pb-3">
+        <form onSubmit={handleSearchSubmit} role="search" className="mt-6 flex items-center gap-3 border-b border-ink/20 pb-3">
           <Search size={18} strokeWidth={1.25} className="text-ink/40" />
+          <label htmlFor="site-search" className="sr-only">Search products and collections</label>
           <input
+            id="site-search"
             ref={searchInputRef}
-            type="text"
+            type="search"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
             placeholder="Search products, collections..."
             className="w-full bg-transparent font-display text-xl placeholder:text-ink/30 focus:outline-none"
           />
-        </div>
+          <button type="submit" className="text-[11px] uppercase tracking-widest2 text-royal">
+            Search
+          </button>
+        </form>
 
         <div className="mt-6 flex flex-wrap items-center gap-3">
           <span className="text-[10px] uppercase tracking-widest2 text-ink/40">
@@ -340,7 +364,9 @@ export default function Navbar() {
           {POPULAR_SEARCHES.map((item) => (
             <button
               key={item}
-              className="border border-ink/15 px-3 py-1 text-[12px] text-ink/70 transition-colors hover:border-ink hover:text-ink"
+              type="button"
+              onClick={() => runSearch(item)}
+              className="border border-ink/15 px-3 py-1 text-[12px] text-ink/70 transition-colors hover:border-royal hover:text-royal"
             >
               {item}
             </button>

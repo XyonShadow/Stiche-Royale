@@ -3,7 +3,7 @@ import { ArrowDown } from "lucide-react";
 
 export default function Hero() {
   return (
-    <section className="relative flex min-h-screen items-stretch overflow-hidden bg-forest-deep">
+    <section className="relative flex min-h-screen items-stretch overflow-hidden bg-royal-deep">
       <img
         src="https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?auto=format&fit=crop&w=2000&q=80"
         alt=""

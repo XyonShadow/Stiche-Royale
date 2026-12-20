@@ -1,19 +1,25 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Playfair Display", serif;
-  --font-body: "Inter", sans-serif;
+  --font-display: "Fraunces", Georgia, serif;
+  --font-body: "Inter", system-ui, sans-serif;
+
+  /* Brand purple. Change these three to match your logo exactly. */
+  --color-royal: #5b2a8f;
+  --color-royal-deep: #3a1763;
+  --color-royal-light: #9b72cf;
+  --color-lilac: #ece3f6;
 
   --color-gold: #b8892e;
   --color-gold-light: #d4a84a;
 
-  --color-forest: #1f3b2d;
-  --color-forest-deep: #16291f;
-
   --color-cream: #f3ece0;
-  --color-onyx: #171717;
-  --color-ink: #2f2f2f;
+  --color-parchment: #ebe2d3;
+  --color-stone: #d9cfc0;
+  --color-onyx: #160e21;
+  --color-ink: #2b2433;
   --color-clay: #8a5745;
+  --color-clay-deep: #6b4033;
 
   --tracking-widest2: 0.18em;
 }
@@ -75,7 +81,7 @@ button {
   }
 }
 
-/* Custom components */
+@layer components {
 .seam {
   position: relative;
 }
@@ -99,7 +105,7 @@ button {
 
 .eyebrow {
   @apply inline-flex items-center gap-3 text-[11px] font-medium uppercase;
-  color: var(--color-gold-light);
+  color: var(--color-royal);
   letter-spacing: var(--tracking-widest2);
 }
 
@@ -113,13 +119,13 @@ button {
 
 .btn-primary {
   @apply inline-flex items-center justify-center gap-2 px-8 py-3.5 text-[13px] font-medium uppercase transition-all duration-500;
-  background: var(--color-forest);
+  background: var(--color-royal);
   color: var(--color-cream);
   letter-spacing: var(--tracking-widest2);
 }
 
 .btn-primary:hover {
-  background: var(--color-forest-deep);
+  background: var(--color-royal-deep);
   transform: translateY(-1px);
 }
 
@@ -179,6 +185,44 @@ button {
   transform: translateY(-1px);
 }
 
+.field {
+  @apply w-full border border-ink/20 bg-white/60 px-4 py-3 text-[14px] text-ink transition-colors placeholder:text-ink/35;
+}
+
+.field:focus {
+  border-color: var(--color-royal);
+  outline: none;
+}
+
+.field-label {
+  @apply mb-2 block text-[11px] font-medium uppercase text-ink/60;
+  letter-spacing: var(--tracking-widest2);
+}
+
+.btn-ghost-purple {
+  @apply inline-flex items-center justify-center gap-2 px-8 py-3.5 text-[13px] font-medium uppercase transition-all duration-500;
+  border: 1px solid var(--color-royal);
+  color: var(--color-royal);
+  letter-spacing: var(--tracking-widest2);
+}
+
+.btn-ghost-purple:hover {
+  background: var(--color-royal);
+  color: var(--color-cream);
+}
+
+.prose-sr p {
+  @apply mt-4 text-[15px] leading-relaxed text-ink/75;
+}
+
+.prose-sr h2 {
+  @apply mt-12 text-2xl text-ink;
+}
+
+.prose-sr ul {
+  @apply mt-4 list-disc space-y-2 pl-5 text-[15px] leading-relaxed text-ink/75;
+}
+
 .grain-overlay {
   position: absolute;
   inset: 0;
@@ -200,4 +244,5 @@ button {
 
 .reveal.is-visible {
   animation: reveal 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
 }

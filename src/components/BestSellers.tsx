@@ -5,7 +5,7 @@ import Reveal from "./Reveal";
 
 export default function BestSellers() {
   return (
-    <section className="relative overflow-hidden bg-forest-deep py-28 text-cream">
+    <section className="relative overflow-hidden bg-royal-deep py-28 text-cream">
       <div className="grain-overlay pointer-events-none opacity-20" />
 
       <div className="relative mx-auto max-w-7xl px-6 lg:px-12">

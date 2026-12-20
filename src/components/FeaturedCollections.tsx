@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { featuredCollections } from "../data/products";
+import { collections as featuredCollections } from "../data/products";
 import SectionHeading from "./SectionHeading";
 import Reveal from "./Reveal";
 import { ArrowRight } from "lucide-react";
@@ -20,8 +20,8 @@ export default function FeaturedCollections() {
           {featuredCollections.map((col, i) => (
             <Reveal key={col.id} delay={i * 120}>
               <Link 
-                to={`/collections/${col.id}`} 
-                className="group block focus:outline-none focus-visible:ring-2 focus-visible:ring-clay"
+                to={`/collections/${col.slug}`} 
+                className="group block focus:outline-none focus-visible:ring-2 focus-visible:ring-royal"
               >
                 {/* Image Container */}
                 <div className="relative overflow-hidden rounded-sm">
@@ -36,10 +36,10 @@ export default function FeaturedCollections() {
 
                 {/* Content */}
                 <div className="seam mt-6 pt-6">
-                  <h3 className="font-display text-2xl text-ink transition-colors group-hover:text-clay-deep">{col.name}</h3>
+                  <h3 className="font-display text-2xl text-ink transition-colors group-hover:text-royal">{col.name}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-ink/60">{col.description}</p>
                   
-                  <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-widest text-clay-deep transition-all group-hover:gap-2.5 group-hover:text-clay">
+                  <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-widest text-royal transition-all group-hover:gap-2.5">
                     View collection <ArrowRight size={13} />
                   </span>
                 </div>

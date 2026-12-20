@@ -58,7 +58,7 @@ export default function BrandStory() {
           <div className="mt-8">
             <Link
               to="/about"
-              className="group inline-flex items-center gap-2 border-b border-gold-light/60 pb-1 text-xs font-medium uppercase tracking-[0.2em] text-clay transition-all hover:border-gold-light hover:gap-3"
+              className="group inline-flex items-center gap-2 border-b border-gold-light/60 pb-1 text-xs font-medium uppercase tracking-[0.2em] text-gold-light transition-all hover:border-gold-light hover:gap-3"
             >
               <span>Read our full story</span>
               <ArrowRight

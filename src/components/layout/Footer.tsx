@@ -1,29 +1,36 @@
 import { Link } from "react-router-dom";
 import { FaFacebookF, FaInstagram, FaXTwitter, FaPinterest, FaTiktok } from "react-icons/fa6";
+import { Mail, MapPin, Phone } from "lucide-react";
+import Logo from "../Logo";
+import { SOCIALS as SOCIAL_URLS, site } from "../../data/site";
 
 const SOCIALS = [
-  { Icon: FaPinterest, label: "Pinterest", href: "https://pinterest.com" },
-  { Icon: FaInstagram, label: "Instagram", href: "https://instagram.com" },
-  { Icon: FaXTwitter, label: "X", href: "https://x.com" },
-  { Icon: FaFacebookF, label: "Facebook", href: "https://facebook.com" },
-  { Icon: FaTiktok, label: "TikTok", href: "https://tiktok.com" },
+  { Icon: FaInstagram, label: "Instagram", href: SOCIAL_URLS.instagram },
+  { Icon: FaTiktok, label: "TikTok", href: SOCIAL_URLS.tiktok },
+  { Icon: FaFacebookF, label: "Facebook", href: SOCIAL_URLS.facebook },
+  { Icon: FaXTwitter, label: "X", href: SOCIAL_URLS.x },
+  { Icon: FaPinterest, label: "Pinterest", href: SOCIAL_URLS.pinterest },
 ];
 
 const columns = [
   {
     title: "Shop",
     links: [
+      { label: "New Arrivals", to: "/shop/new" },
       { label: "Men", to: "/shop/men" },
       { label: "Women", to: "/shop/women" },
-      { label: "Bridal & Occasion", to: "/shop/bridal-occasion" },
+      { label: "Native", to: "/shop/native" },
+      { label: "Bridal & Occasion", to: "/shop/occasion" },
       { label: "Accessories", to: "/shop/accessories" },
-      { label: "New Arrivals", to: "/shop/new" },
+      { label: "Sale", to: "/shop/sale" },
     ],
   },
   {
     title: "The House",
     links: [
       { label: "Our Story", to: "/about" },
+      { label: "Collections", to: "/collections" },
+      { label: "Bespoke", to: "/bespoke" },
       { label: "Craftsmanship", to: "/craftsmanship" },
       { label: "Journal", to: "/journal" },
       { label: "Careers", to: "/careers" },
@@ -36,8 +43,9 @@ const columns = [
       { label: "Size Guide", to: "/size-guide" },
       { label: "Shipping & Returns", to: "/shipping-returns" },
       { label: "Care Instructions", to: "/care-instructions" },
-      { label: "Contact Us", to: "/contact" },
       { label: "FAQs", to: "/faq" },
+      { label: "Contact Us", to: "/contact" },
+      { label: "My Account", to: "/account" },
     ],
   },
 ];
@@ -46,13 +54,32 @@ export default function Footer() {
   return (
     <footer className="bg-onyx pt-20 text-cream/70">
       <div className="mx-auto max-w-350 px-6 lg:px-12">
-        <div className="grid gap-12 pb-16 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
+        <div className="grid gap-12 pb-16 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
           <div>
-            <span className="font-display text-2xl tracking-[0.12em] text-cream">Stiche Royale</span>
+            <Link to="/" aria-label="Stiche Royale home">
+              <Logo tone="light" />
+            </Link>
             <p className="mt-5 max-w-xs text-[14px] leading-relaxed">
               Refined fashion designed for those who value timeless elegance, exceptional detail, and effortless style.
             </p>
-            <div className="mt-6 flex gap-4">
+
+            <ul className="mt-6 space-y-3 text-[13px]">
+              <li className="flex items-center gap-3">
+                <MapPin size={15} className="shrink-0 text-gold-light" /> {site.location}
+              </li>
+              <li>
+                <a href={`mailto:${site.email}`} className="flex items-center gap-3 transition-colors hover:text-gold-light">
+                  <Mail size={15} className="shrink-0 text-gold-light" /> {site.email}
+                </a>
+              </li>
+              <li>
+                <a href={`tel:${site.phone.replace(/\s/g, "")}`} className="flex items-center gap-3 transition-colors hover:text-gold-light">
+                  <Phone size={15} className="shrink-0 text-gold-light" /> {site.phone}
+                </a>
+              </li>
+            </ul>
+
+            <div className="mt-6 flex gap-3">
               {SOCIALS.map(({ Icon, label, href }) => (
                 <a
                   key={label}
@@ -60,9 +87,9 @@ export default function Footer() {
                   target="_blank"
                   rel="noreferrer"
                   aria-label={`Follow us on ${label}`}
-                  className="flex h-9 w-9 items-center justify-center border border-cream/20 transition-colors hover:border-gold hover:text-gold"
+                  className="flex h-9 w-9 items-center justify-center border border-cream/20 transition-colors hover:border-gold hover:text-gold-light"
                 >
-                  <Icon size={16} strokeWidth={1.5} />
+                  <Icon size={16} />
                 </a>
               ))}
             </div>
@@ -70,7 +97,7 @@ export default function Footer() {
 
           {columns.map((col) => (
             <div key={col.title}>
-              <h3 className="text-[12px] uppercase tracking-widest2 text-cream/50">{col.title}</h3>
+              <h3 className="font-body text-[12px] uppercase tracking-widest2 text-cream/50">{col.title}</h3>
               <ul className="mt-5 space-y-3">
                 {col.links.map((link) => (
                   <li key={link.label}>
