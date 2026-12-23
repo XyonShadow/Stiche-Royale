@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { FaFacebookF, FaInstagram, FaXTwitter, FaPinterest, FaTiktok } from "react-icons/fa6";
-import { Mail, MapPin, Phone } from "lucide-react";
+import { Clock, Mail, MapPin, Phone } from "lucide-react";
 import Logo from "../Logo";
 import { SOCIALS as SOCIAL_URLS, site } from "../../data/site";
 
@@ -67,6 +67,9 @@ export default function Footer() {
               <li className="flex items-center gap-3">
                 <MapPin size={15} className="shrink-0 text-gold-light" /> {site.location}
               </li>
+              <li className="flex items-center gap-3">
+                <Clock size={15} className="shrink-0 text-gold-light" /> {site.hours}
+              </li>
               <li>
                 <a href={`mailto:${site.email}`} className="flex items-center gap-3 transition-colors hover:text-gold-light">
                   <Mail size={15} className="shrink-0 text-gold-light" /> {site.email}
@@ -115,7 +118,9 @@ export default function Footer() {
         </div>
 
         <div className="flex flex-col gap-4 border-t border-cream/10 py-8 text-[12px] text-cream/40 sm:flex-row sm:items-center sm:justify-between">
-          <p>&copy; {new Date().getFullYear()} Stiche Royale. All rights reserved.</p>
+          <p>
+            &copy; {new Date().getFullYear()} Stiche Royale. All rights reserved. Pay by bank transfer, or on delivery in Kano.
+          </p>
           <div className="flex gap-6">
             <Link to="/privacy" className="hover:text-cream/70">Privacy Policy</Link>
             <Link to="/terms" className="hover:text-cream/70">Terms of Service</Link>

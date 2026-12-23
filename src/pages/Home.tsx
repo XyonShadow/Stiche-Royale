@@ -9,6 +9,8 @@ import BrandStory from "../components/BrandStory";
 import Testimonials from "../components/Testimonials";
 import InstagramGallery from "../components/InstagramGallery";
 import Newsletter from "../components/Newsletter";
+import NativeBanner from "../components/NativeBanner";
+import HomeFAQ from "../components/HomeFAQ";
 
 export default function Home() {
   return (
@@ -17,12 +19,14 @@ export default function Home() {
       <TrustStrip />
       <CategoryGrid />
       <FeaturedCollections />
+      <NativeBanner />
       <NewArrivals />
       <PromoBanner />
       <BestSellers />
       <BrandStory />
       <Testimonials />
       <InstagramGallery />
+      <HomeFAQ />
       <Newsletter />
     </>
   );

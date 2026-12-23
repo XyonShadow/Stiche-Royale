@@ -1,9 +1,12 @@
 import { useState, useEffect, useRef, type FormEvent } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { Search, User, ShoppingBag, Menu, X, Phone, ArrowRight, Heart } from "lucide-react";
+import { Search, User, ShoppingBag, Menu, X, Phone, ArrowRight, Heart, ChevronDown } from "lucide-react";
 import clsx from "clsx";
 import Logo from "../Logo";
 import { useShop } from "../../context/shop-context";
+import { collections } from "../../data/products";
+import { site } from "../../data/site";
+import { formatNaira } from "../../lib/format";
 
 type NavItem = {
   to: string;
@@ -17,6 +20,23 @@ const NAV_ITEMS: NavItem[] = [
   { label: "Collections", to: "/collections" },
   { label: "Bespoke", to: "/bespoke" },
   { label: "Our Story", to: "/about" },
+  { label: "Journal", to: "/journal" },
+];
+
+const SHOP_LINKS: NavItem[] = [
+  { label: "Men", to: "/shop/men" },
+  { label: "Women", to: "/shop/women" },
+  { label: "Native", to: "/shop/native" },
+  { label: "Bridal & Occasion", to: "/shop/occasion" },
+  { label: "Accessories", to: "/shop/accessories" },
+  { label: "Sale", to: "/shop/sale" },
+];
+
+const DESKTOP_LINKS: NavItem[] = [
+  { label: "New in", to: "/shop/new" },
+  { label: "Collections", to: "/collections" },
+  { label: "Bespoke", to: "/bespoke" },
+  { label: "Our story", to: "/about" },
   { label: "Journal", to: "/journal" },
 ];
 
@@ -119,12 +139,29 @@ export default function Navbar() {
     <>
     <header
       className={clsx(
-        "fixed inset-x-0 top-0 z-40 transition-all duration-500",
-        solidNav ? "border-b border-ink/10 bg-cream/98 py-2 backdrop-blur" : "bg-transparent py-4"
+        "fixed inset-x-0 top-0 z-40 transition-colors duration-500",
+        solidNav && "border-b border-ink/10 bg-cream/98 backdrop-blur"
       )}
     >
-      <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-3">
-         <div className="flex items-center gap-4">
+      {/* Announcement bar. Collapses once the page is scrolled. */}
+      <div
+        className={clsx(
+          "overflow-hidden bg-royal text-cream transition-[max-height] duration-300",
+          scrolled ? "max-h-0" : "max-h-9"
+        )}
+      >
+        <p className="h-9 overflow-hidden whitespace-nowrap px-4 text-center text-[13px] leading-9">
+          Free delivery over {formatNaira(site.freeShippingThreshold)}.
+          <span className="hidden sm:inline"> Pay by bank transfer, or on delivery in Kano.</span>{" "}
+          <Link to="/shipping-returns" className="underline underline-offset-4 hover:text-gold-light">
+            Details
+          </Link>
+        </p>
+      </div>
+
+      <div className={clsx("transition-all duration-500", solidNav ? "py-1" : "py-3")}>
+      <nav className="mx-auto flex max-w-350 items-center justify-between gap-6 px-6 py-3 lg:px-12">
+         <div className="flex items-center gap-4 lg:hidden">
           <button
             aria-label="Open menu"
             aria-expanded={open}
@@ -145,17 +182,81 @@ export default function Navbar() {
           </button>
         </div>
 
-        <Link to="/" aria-label="Stiche Royale home" className="flex flex-col items-center">
+        <Link to="/" aria-label="Stiche Royale home" className="flex flex-col items-center lg:items-start">
           <Logo tone={solidNav ? "dark" : "light"} />
           <span
             className={clsx(
-              "mt-1 hidden h-3 text-[13px] transition-opacity duration-500 sm:block",
+              "mt-1 hidden h-4 text-[13px] transition-opacity duration-500 sm:block lg:hidden",
               solidNav ? "text-ink/40 opacity-100" : "text-cream/60 opacity-0"
             )}
           >
             Kano, Nigeria
           </span>
         </Link>
+
+        {/* Desktop menu */}
+        <ul className="hidden items-center gap-8 lg:flex">
+          <li className="group relative">
+            <Link
+              to="/shop/women"
+              className={clsx("inline-flex items-center gap-1 py-3 text-[14px] font-medium transition-colors", solidNav ? "text-ink hover:text-royal" : "text-cream hover:text-gold-light")}
+            >
+              Shop
+              <ChevronDown size={14} className="transition-transform duration-200 group-hover:rotate-180 group-focus-within:rotate-180" />
+            </Link>
+
+            <div className="invisible absolute left-1/2 top-full z-50 w-170 -translate-x-1/2 pt-2 opacity-0 transition-all duration-200 group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
+              <div className="grid grid-cols-[1fr_1.7fr] gap-8 border border-ink/10 bg-cream p-8 text-ink shadow-[0_30px_60px_-30px_rgb(26_15_38/0.5)]">
+                <div>
+                  <p className="text-[13px] text-ink/50">Shop by category</p>
+                  <ul className="mt-4 space-y-3">
+                    {SHOP_LINKS.map((l) => (
+                      <li key={l.to}>
+                        <Link to={l.to} className="text-[15px] text-ink transition-colors hover:text-royal">
+                          {l.label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <div className="grid grid-cols-2 gap-4">
+                  {collections.slice(0, 2).map((c) => (
+                    <Link key={c.id} to={`/collections/${c.slug}`} className="group/card block">
+                      <div className="aspect-4/5 overflow-hidden bg-royal-deep">
+                        <img
+                          src={c.image}
+                          alt=""
+                          loading="lazy"
+                          className="h-full w-full object-cover transition-transform duration-700 group-hover/card:scale-105"
+                        />
+                      </div>
+                      <p className="mt-2 text-[14px] font-medium text-ink group-hover/card:text-royal">{c.name}</p>
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </li>
+
+          {DESKTOP_LINKS.map((l) => {
+            const active = location.pathname === l.to;
+            return (
+              <li key={l.to}>
+                <Link
+                  to={l.to}
+                  aria-current={active ? "page" : undefined}
+                  className={clsx(
+                    "border-b py-1 text-[14px] font-medium transition-colors",
+                    active ? "border-current" : "border-transparent",
+                    solidNav ? "text-ink hover:text-royal" : "text-cream hover:text-gold-light"
+                  )}
+                >
+                  {l.label}
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
 
         <div className="flex items-center gap-5 sm:gap-6">
           <button aria-label="Open search" onClick={openSearch} className="hidden sm:block">
@@ -177,6 +278,7 @@ export default function Navbar() {
           </Link>
         </div>
       </nav>
+      </div>
     </header>
 
     {/* Dimmed backdrop */}
