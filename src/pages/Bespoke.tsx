@@ -54,7 +54,7 @@ export default function Bespoke() {
             <Reveal key={title} delay={i * 100}>
               <div className="h-full border border-ink/10 bg-white/40 p-7">
                 <Icon size={26} strokeWidth={1.25} className="text-royal" />
-                <p className="mt-6 text-[11px] uppercase tracking-widest2 text-ink/40">Step {i + 1}</p>
+                <p className="mt-6 text-[13px] text-ink/40">Step {i + 1}</p>
                 <h3 className="mt-2 text-xl text-ink">{title}</h3>
                 <p className="mt-3 text-[14px] leading-relaxed text-ink/65">{text}</p>
               </div>

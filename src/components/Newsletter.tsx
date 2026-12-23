@@ -12,26 +12,25 @@ export default function Newsletter() {
   }
 
   return (
-    <section className="relative overflow-hidden bg-royal-deep py-24">
+    <section className="relative overflow-hidden bg-royal text-cream">
       <div className="grain-overlay" />
-      <div className="relative mx-auto max-w-2xl px-6 text-center lg:px-12">
-        <Reveal>
-          <span className="eyebrow justify-center text-gold-light">
-            Join the house
-          </span>
-          <h2 className="mt-5 font-display text-3xl text-cream sm:text-4xl">
-            First word on new drops, private trunk shows, and restocks.
+      <Reveal className="relative mx-auto grid max-w-350 items-center gap-10 px-6 py-20 lg:grid-cols-[1.1fr_1fr] lg:gap-20 lg:px-12 lg:py-24">
+        <div>
+          <h2 className="text-[clamp(2rem,4vw,3.25rem)] font-medium leading-[1.08] text-cream">
+            Hear about new pieces first
           </h2>
+          <p className="mt-4 max-w-md text-[16px] leading-relaxed text-cream/75">
+            New drops, restocks and private fittings, sent to your inbox. No spam, and you can leave any time.
+          </p>
+        </div>
 
+        <div>
           {submitted ? (
-            <p className="mt-8 font-display text-lg text-gold-light">
-              You&rsquo;re on the list - welcome to Stiche Royale.
+            <p role="status" className="font-display text-2xl text-gold-light">
+              You&rsquo;re on the list. Welcome to Stiche Royale.
             </p>
           ) : (
-            <form
-              onSubmit={handleSubmit}
-              className="mx-auto mt-9 flex max-w-md flex-col gap-4 sm:flex-row"
-            >
+            <form onSubmit={handleSubmit} className="flex flex-col gap-3 sm:flex-row">
               <label htmlFor="newsletter-email" className="sr-only">
                 Email address
               </label>
@@ -42,18 +41,15 @@ export default function Newsletter() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="Your email address"
-                className="w-full border-b border-cream/30 bg-transparent px-1 py-3 text-[14px] placeholder:text-cream/40"
+                className="w-full border border-cream/35 bg-royal-deep/40 px-5 py-3.5 text-[15px] text-cream placeholder:text-cream/50 focus:border-cream focus:outline-none"
               />
-              <button type="submit" className="btn-gold shrink-0">
+              <button type="submit" className="btn-cream shrink-0">
                 Subscribe
               </button>
             </form>
           )}
-          <p className="mt-5 text-[12px] text-cream/45">
-            By subscribing you agree to receive marketing emails. You can unsubscribe anytime.
-          </p>
-        </Reveal>
-      </div>
+        </div>
+      </Reveal>
     </section>
   );
 }

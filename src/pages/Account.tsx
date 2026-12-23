@@ -33,7 +33,7 @@ export default function Account() {
                 setSubmitted(false);
               }}
               className={clsx(
-                "py-3 text-[12px] uppercase tracking-widest2 transition-colors",
+                "py-3 text-[13px] transition-colors",
                 mode === m ? "bg-royal text-cream" : "text-ink/70 hover:text-royal",
               )}
             >

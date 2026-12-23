@@ -11,10 +11,10 @@ function Article({ post }: { post: Post }) {
   return (
     <article className="pt-36">
       <div className="mx-auto max-w-3xl px-6">
-        <Link to="/journal" className="inline-flex items-center gap-2 text-[12px] uppercase tracking-widest2 text-ink/55 hover:text-royal">
+        <Link to="/journal" className="inline-flex items-center gap-2 text-[13px] text-ink/55 hover:text-royal">
           <ArrowLeft size={14} /> Journal
         </Link>
-        <p className="mt-8 text-[11px] uppercase tracking-widest2 text-royal">
+        <p className="mt-8 text-[13px] text-royal">
           {post.category} · {formatPostDate(post.date)} · {post.readMinutes} min read
         </p>
         <h1 className="mt-4 text-4xl leading-tight text-ink sm:text-5xl">{post.title}</h1>
@@ -39,7 +39,7 @@ function Article({ post }: { post: Post }) {
             <div className="mt-8 grid gap-8 sm:grid-cols-2">
               {more.map((m) => (
                 <Link key={m.slug} to={`/journal/${m.slug}`} className="group">
-                  <p className="text-[11px] uppercase tracking-widest2 text-royal">{m.category}</p>
+                  <p className="text-[13px] text-royal">{m.category}</p>
                   <h3 className="mt-2 text-xl leading-snug text-ink group-hover:text-royal">{m.title}</h3>
                 </Link>
               ))}

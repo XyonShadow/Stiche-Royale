@@ -55,7 +55,7 @@ export default function SizeGuide() {
               aria-selected={tab === k}
               onClick={() => setTab(k)}
               className={clsx(
-                "px-8 py-3 text-[12px] uppercase tracking-widest2 transition-colors",
+                "px-8 py-3 text-[13px] transition-colors",
                 tab === k ? "bg-royal text-cream" : "text-ink/70 hover:text-royal",
               )}
             >
@@ -70,7 +70,7 @@ export default function SizeGuide() {
             <thead>
               <tr className="bg-royal text-cream">
                 {chart.headers.map((h) => (
-                  <th key={h} scope="col" className="px-5 py-3 text-[11px] font-medium uppercase tracking-widest2">
+                  <th key={h} scope="col" className="px-5 py-3 text-[13px] font-medium">
                     {h}
                     {h !== "Size" && <span className="ml-1 opacity-60">(cm)</span>}
                   </th>

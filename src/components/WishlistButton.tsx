@@ -25,7 +25,7 @@ export default function WishlistButton({ productId, className, size = 18 }: Wish
       }}
       className={clsx(
         "flex h-10 w-10 items-center justify-center rounded-full bg-cream/90 text-ink shadow-sm backdrop-blur transition-all duration-300 hover:scale-110 hover:text-royal",
-        active && "text-royal",
+        active && "text-royal opacity-100!",
         className,
       )}
     >

@@ -108,7 +108,7 @@ export default function Cart() {
               <Link to="/checkout" className="btn-primary mt-8 w-full">
                 Checkout
               </Link>
-              <Link to="/shop/women" className="mt-4 block text-center text-[12px] uppercase tracking-widest2 text-ink/60 hover:text-royal">
+              <Link to="/shop/women" className="mt-4 block text-center text-[13px] text-ink/60 hover:text-royal">
                 Continue shopping
               </Link>
             </aside>

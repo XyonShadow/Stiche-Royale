@@ -51,7 +51,7 @@ export default function Contact() {
                   <Icon size={20} strokeWidth={1.5} />
                 </span>
                 <span>
-                  <span className="block text-[11px] uppercase tracking-widest2 text-ink/45">{label}</span>
+                  <span className="block text-[13px] text-ink/45">{label}</span>
                   <span className="block text-[15px] text-ink group-hover:text-royal">{value}</span>
                 </span>
               </a>

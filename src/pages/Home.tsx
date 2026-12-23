@@ -1,4 +1,5 @@
 import Hero from "../components/Hero";
+import TrustStrip from "../components/TrustStrip";
 import CategoryGrid from "../components/CategoryGrid";
 import FeaturedCollections from "../components/FeaturedCollections";
 import NewArrivals from "../components/NewArrivals";
@@ -13,6 +14,7 @@ export default function Home() {
   return (
     <>
       <Hero />
+      <TrustStrip />
       <CategoryGrid />
       <FeaturedCollections />
       <NewArrivals />

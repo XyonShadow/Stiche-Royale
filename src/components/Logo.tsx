@@ -22,7 +22,7 @@ export default function Logo({ tone = "dark", className, showMark = true }: Logo
         <span
           aria-hidden="true"
           className={clsx(
-            "flex h-9 w-9 items-center justify-center font-display text-[15px] font-semibold tracking-wider transition-colors duration-300",
+            "flex h-9 w-9 items-center justify-center max-[430px]:hidden font-display text-[15px] font-semibold tracking-wider transition-colors duration-300",
             tone === "dark" ? "bg-royal text-cream" : "border border-cream/60 text-cream",
           )}
         >
@@ -31,7 +31,7 @@ export default function Logo({ tone = "dark", className, showMark = true }: Logo
       )}
       <span
         className={clsx(
-          "font-display text-[22px] font-light tracking-[0.2em] transition-colors duration-300 sm:text-[26px]",
+          "whitespace-nowrap font-display text-[17px] font-medium tracking-[0.16em] transition-colors duration-300 sm:text-[24px] sm:tracking-[0.18em]",
           tone === "dark" ? "text-royal" : "text-cream",
         )}
       >

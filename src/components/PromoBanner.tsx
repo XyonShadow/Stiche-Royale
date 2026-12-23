@@ -1,38 +1,35 @@
 import { Link } from "react-router-dom";
 import Reveal from "./Reveal";
-import { ArrowRight } from "lucide-react";
+
+const IMAGE = "https://images.unsplash.com/photo-1772384480623-53b9cded0033?auto=format&fit=crop&w=1400&q=80";
 
 export default function PromoBanner() {
   return (
-    <section className="relative h-[70vh] min-h-120 w-full overflow-hidden">
-      {/* Background Image */}
-      <img
-        src="https://images.unsplash.com/photo-1772384480623-53b9cded0033?auto=format&fit=crop&w=2000&q=80"
-        alt=""
-        loading="lazy"
-        className="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-1000 ease-out hover:scale-105"
-      />
-
-      {/* Gradient Overlay */}
-      <div className="absolute inset-0 bg-linear-to-r from-onyx/80 via-onyx/40 to-transparent" />
-
-      {/* Content Container */}
-      <div className="relative z-10 flex h-full items-center">
-        <div className="mx-auto w-full max-w-7xl px-6 lg:px-12">
-          <Reveal className="max-w-xl">
-            <span className="text-xs font-medium uppercase tracking-[0.25em] text-gold-light">New Edition</span>
-            <h2 className="mt-4 font-display text-4xl leading-tight text-cream sm:text-5xl lg:text-6xl">Made for the occasion.</h2>
-            <p className="mt-4 text-base font-light leading-relaxed text-cream/80 sm:text-lg">
-              Thoughtfully made pieces for celebrations, special moments, and everyday elegance.
+    <section className="bg-onyx text-cream">
+      <div className="grid lg:grid-cols-2">
+        <div className="flex flex-col justify-center px-6 py-20 lg:py-28 lg:pl-[max(3rem,calc((100vw-1400px)/2+3rem))] lg:pr-20">
+          <Reveal>
+            <p className="text-[15px] text-gold-light">Weddings and celebrations</p>
+            <h2 className="mt-4 max-w-lg text-[clamp(2.25rem,4.5vw,4rem)] font-medium leading-[1.05] text-cream">
+              Made for the occasion.
+            </h2>
+            <p className="mt-6 max-w-md text-[17px] leading-relaxed text-cream/70">
+              Gowns, suits and native sets for the days that matter. Pick from the collection or have yours made to
+              your measurements.
             </p>
-
-            <div className="mt-8">
-              <Link to="/collections" className="btn-outline-light">
-                <span>Explore Collections</span>
-                <ArrowRight size={14} className="transition-transform duration-300 group-hover:translate-x-1" />
+            <div className="mt-9 flex flex-wrap gap-4">
+              <Link to="/shop/occasion" className="btn-cream">
+                Shop occasion wear
+              </Link>
+              <Link to="/bespoke" className="btn-outline-light">
+                Start a bespoke request
               </Link>
             </div>
           </Reveal>
+        </div>
+
+        <div className="relative min-h-96 bg-royal-deep lg:min-h-136">
+          <img src={IMAGE} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
         </div>
       </div>
     </section>

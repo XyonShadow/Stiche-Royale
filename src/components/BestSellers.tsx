@@ -1,30 +1,26 @@
+import { Link } from "react-router-dom";
+import { ArrowRight } from "lucide-react";
 import { bestSellers } from "../data/products";
 import SectionHeading from "./SectionHeading";
-import ProductCard from "./ProductCard";
+import ProductRail from "./ProductRail";
 import Reveal from "./Reveal";
 
 export default function BestSellers() {
   return (
-    <section className="relative overflow-hidden bg-royal-deep py-28 text-cream">
-      <div className="grain-overlay pointer-events-none opacity-20" />
-
-      <div className="relative mx-auto max-w-7xl px-6 lg:px-12">
-        <Reveal>
+    <section className="bg-parchment/70">
+      <div className="mx-auto max-w-350 px-6 py-24 lg:px-12 lg:py-28">
+        <Reveal className="flex flex-wrap items-end justify-between gap-6">
           <SectionHeading
             eyebrow="Customer favourites"
-            title="The best sellers"
-            description="Our most sought-after pieces, chosen for their exceptional quality and enduring appeal."
-            dark
+            title="Best sellers"
+            description="The pieces our clients order again and again."
           />
+          <Link to="/shop/best-sellers" className="link-arrow text-ink">
+            View all <ArrowRight size={15} />
+          </Link>
         </Reveal>
 
-        <div className="mt-14 grid grid-cols-1 gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
-          {bestSellers.map((product, index) => (
-            <Reveal key={product.id} delay={index * 90}>
-              <ProductCard product={product} dark />
-            </Reveal>
-          ))}
-        </div>
+        <ProductRail products={bestSellers} />
       </div>
     </section>
   );

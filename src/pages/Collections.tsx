@@ -38,7 +38,7 @@ export default function Collections() {
                 <div className="seam mt-6 pt-6">
                   <h2 className="text-2xl text-ink transition-colors group-hover:text-royal">{col.name}</h2>
                   <p className="mt-2 text-sm leading-relaxed text-ink/60">{col.description}</p>
-                  <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-widest text-royal transition-all group-hover:gap-2.5">
+                  <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-medium text-royal transition-all group-hover:gap-2.5">
                     {count > 0 ? `View ${count} ${count === 1 ? "piece" : "pieces"}` : "View collection"} <ArrowRight size={13} />
                   </span>
                 </div>

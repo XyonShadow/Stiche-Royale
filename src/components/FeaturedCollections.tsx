@@ -1,51 +1,52 @@
 import { Link } from "react-router-dom";
-import { collections as featuredCollections } from "../data/products";
+import { ArrowRight } from "lucide-react";
+import { collections, products } from "../data/products";
 import SectionHeading from "./SectionHeading";
 import Reveal from "./Reveal";
-import { ArrowRight } from "lucide-react";
 
 export default function FeaturedCollections() {
   return (
-    <section className="bg-parchment py-28">
-      <div className="mx-auto max-w-7xl px-6 lg:px-12">
-        <Reveal>
+    <section className="bg-lilac/55">
+      <div className="mx-auto max-w-350 px-6 py-24 lg:px-12 lg:py-28">
+        <Reveal className="flex flex-wrap items-end justify-between gap-6">
           <SectionHeading
-            eyebrow="Featured collections"
-            title="Three stories, one house."
-            description="Each collection begins with a textile - sourced, woven, or dyed by hand - before a single pattern is cut."
+            eyebrow="Collections"
+            title="Three ways to dress the season"
+            description="Each collection is a point of view: a mood, a moment, a way of dressing."
           />
+          <Link to="/collections" className="link-arrow text-ink">
+            All collections <ArrowRight size={15} />
+          </Link>
         </Reveal>
 
-        <div className="mt-14 grid gap-8 md:grid-cols-3">
-          {featuredCollections.map((col, i) => (
-            <Reveal key={col.id} delay={i * 120}>
-              <Link 
-                to={`/collections/${col.slug}`} 
-                className="group block focus:outline-none focus-visible:ring-2 focus-visible:ring-royal"
+        <div className="mt-12 grid gap-4 lg:h-160 lg:grid-cols-[1.25fr_1fr] lg:grid-rows-2 lg:gap-5">
+          {collections.map((col, i) => {
+            const count = products.filter((p) => p.collection === col.slug).length;
+            return (
+              <Link
+                key={col.id}
+                to={`/collections/${col.slug}`}
+                className={`group relative block overflow-hidden bg-royal-deep lg:min-h-0 ${i === 0 ? "min-h-112 lg:row-span-2" : "min-h-80"}`}
               >
-                {/* Image Container */}
-                <div className="relative overflow-hidden rounded-sm">
-                  <img
-                    src={col.image}
-                    alt={col.imageAlt}
-                    loading="lazy"
-                    className="h-115 w-full object-cover grayscale-25 contrast-105 transition-all duration-1200 ease-out group-hover:scale-105 group-hover:grayscale-0"
-                  />
-                  <div className="absolute inset-0 bg-onyx/15 transition-colors duration-700 group-hover:bg-onyx/0" />
-                </div>
+                <img
+                  src={col.image}
+                  alt={col.imageAlt}
+                  loading="lazy"
+                  className="absolute inset-0 h-full w-full object-cover transition-transform duration-1000 ease-out group-hover:scale-[1.04]"
+                />
+                <div className="absolute inset-0 bg-linear-to-t from-onyx/85 via-onyx/15 to-transparent" />
 
-                {/* Content */}
-                <div className="seam mt-6 pt-6">
-                  <h3 className="font-display text-2xl text-ink transition-colors group-hover:text-royal">{col.name}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-ink/60">{col.description}</p>
-                  
-                  <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-widest text-royal transition-all group-hover:gap-2.5">
-                    View collection <ArrowRight size={13} />
+                <div className="absolute inset-x-0 bottom-0 p-6 lg:p-8">
+                  <h3 className={`font-medium text-cream ${i === 0 ? "text-4xl lg:text-5xl" : "text-3xl"}`}>{col.name}</h3>
+                  <p className="mt-2 max-w-sm text-[15px] leading-relaxed text-cream/75">{col.description}</p>
+                  <span className="mt-4 inline-flex items-center gap-2 border-b border-cream/60 pb-0.5 text-[14px] font-medium text-cream transition-all duration-300 group-hover:gap-3">
+                    {count > 0 ? `View ${count} ${count === 1 ? "piece" : "pieces"}` : "View collection"}
+                    <ArrowRight size={14} />
                   </span>
                 </div>
               </Link>
-            </Reveal>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>

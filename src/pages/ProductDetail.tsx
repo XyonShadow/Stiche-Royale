@@ -84,7 +84,7 @@ function Detail({ product }: { product: Product }) {
                 className="aspect-3/4 w-full object-cover"
               />
               {(product.tag || onSale) && (
-                <span className="absolute left-4 top-4 bg-royal/90 px-3 py-1 text-[10px] uppercase tracking-[0.2em] text-cream">
+                <span className="absolute left-4 top-4 bg-royal/90 px-3 py-1 text-[13px] text-cream">
                   {onSale ? "Sale" : product.tag}
                 </span>
               )}
@@ -93,7 +93,7 @@ function Detail({ product }: { product: Product }) {
 
           {/* Info */}
           <div className="lg:sticky lg:top-32 lg:self-start">
-            <p className="text-[12px] uppercase tracking-widest2 text-royal">{product.category}</p>
+            <p className="text-[13px] text-royal">{product.category}</p>
             <h1 className="mt-3 text-3xl font-medium leading-tight text-ink sm:text-4xl">{product.name}</h1>
 
             <div className="mt-4 flex items-baseline gap-3">

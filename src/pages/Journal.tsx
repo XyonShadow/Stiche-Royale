@@ -30,14 +30,14 @@ export default function Journal() {
                 />
               </div>
               <div>
-                <p className="text-[11px] uppercase tracking-widest2 text-royal">
+                <p className="text-[13px] text-royal">
                   {featured.category} · {formatPostDate(featured.date)}
                 </p>
                 <h2 className="mt-4 text-3xl leading-tight text-ink transition-colors group-hover:text-royal sm:text-4xl">
                   {featured.title}
                 </h2>
                 <p className="mt-4 max-w-lg text-[15px] leading-relaxed text-ink/65">{featured.excerpt}</p>
-                <span className="mt-6 inline-flex items-center gap-2 text-[12px] uppercase tracking-widest2 text-royal transition-all group-hover:gap-3">
+                <span className="mt-6 inline-flex items-center gap-2 text-[13px] text-royal transition-all group-hover:gap-3">
                   Read story <ArrowRight size={14} />
                 </span>
               </div>
@@ -57,7 +57,7 @@ export default function Journal() {
                     className="aspect-4/3 w-full object-cover transition-transform duration-1000 group-hover:scale-105"
                   />
                 </div>
-                <p className="mt-5 text-[11px] uppercase tracking-widest2 text-royal">
+                <p className="mt-5 text-[13px] text-royal">
                   {post.category} · {post.readMinutes} min read
                 </p>
                 <h3 className="mt-3 text-xl leading-snug text-ink transition-colors group-hover:text-royal">{post.title}</h3>

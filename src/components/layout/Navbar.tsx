@@ -149,11 +149,11 @@ export default function Navbar() {
           <Logo tone={solidNav ? "dark" : "light"} />
           <span
             className={clsx(
-              "mt-1 hidden h-3 text-[9px] uppercase tracking-widest2 transition-opacity duration-500 sm:block",
+              "mt-1 hidden h-3 text-[13px] transition-opacity duration-500 sm:block",
               solidNav ? "text-ink/40 opacity-100" : "text-cream/60 opacity-0"
             )}
           >
-            Kano &mdash; Nigeria
+            Kano, Nigeria
           </span>
         </Link>
 
@@ -286,7 +286,7 @@ export default function Navbar() {
         >
           <Link
             to="/account"
-            className="flex items-center gap-2 text-[11px] uppercase tracking-widest2 text-cream/70 transition-colors hover:text-gold-light"
+            className="flex items-center gap-2 text-[13px] text-cream/70 transition-colors hover:text-gold-light"
           >
             <User size={15} strokeWidth={1.25} />
             Account
@@ -294,7 +294,7 @@ export default function Navbar() {
 
           <Link
             to="/contact"
-            className="flex items-center gap-2 text-[11px] uppercase tracking-widest2 text-cream/70 transition-colors hover:text-gold-light"
+            className="flex items-center gap-2 text-[13px] text-cream/70 transition-colors hover:text-gold-light"
           >
             <Phone size={15} strokeWidth={1.25} />
             Contact
@@ -324,7 +324,7 @@ export default function Navbar() {
     >
       <div className="mx-auto max-w-350 px-6 py-6 lg:px-12">
         <div className="flex items-center justify-between">
-          <span className="text-[11px] uppercase tracking-widest2 text-ink/50">
+          <span className="text-[13px] text-ink/50">
             Search
           </span>
           <button
@@ -352,13 +352,13 @@ export default function Navbar() {
             placeholder="Search products, collections..."
             className="w-full bg-transparent font-display text-xl placeholder:text-ink/30 focus:outline-none"
           />
-          <button type="submit" className="text-[11px] uppercase tracking-widest2 text-royal">
+          <button type="submit" className="text-[13px] text-royal">
             Search
           </button>
         </form>
 
         <div className="mt-6 flex flex-wrap items-center gap-3">
-          <span className="text-[10px] uppercase tracking-widest2 text-ink/40">
+          <span className="text-[13px] text-ink/40">
             Popular
           </span>
           {POPULAR_SEARCHES.map((item) => (
