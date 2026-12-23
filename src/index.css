@@ -41,6 +41,16 @@ button {
   }
 }
 
+@keyframes slow-zoom {
+  from {
+    transform: scale(1);
+  }
+
+  to {
+    transform: scale(1.09);
+  }
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
@@ -209,6 +219,10 @@ button {
   }
   .no-scrollbar::-webkit-scrollbar {
     display: none;
+  }
+
+  .animate-slow-zoom {
+    animation: slow-zoom 22s ease-in-out infinite alternate;
   }
 
   .animate-reveal {

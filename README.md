@@ -36,6 +36,15 @@ Edit `src/data/site.ts`: email, phone, WhatsApp number, address, opening hours, 
 delivery fees, free-delivery threshold and the return window. These feed the contact page, footer,
 FAQ, checkout and policy pages.
 
+## Hero video and next-drop countdown
+
+- Put your video at `public/hero.mp4` (H.264, 10 to 20 seconds, ideally under 8MB, no sound needed).
+  An optional `public/hero.webm` is used first by browsers that support it.
+  The video plays muted and on a loop, with a pause button. Until a file exists, a photo with a slow zoom shows instead.
+- To show a "Next drop in" countdown on the hero, set `nextDrop` in `src/data/site.ts` to a real date,
+  for example `"2027-02-01T10:00:00+01:00"`. While it is `null`, or once the date has passed, no countdown shows.
+  Please only use a real date.
+
 ## Brand colour and logo
 
 - The purple is defined in `src/index.css` (`--color-royal`, `--color-royal-deep`, `--color-royal-light`,

@@ -14,6 +14,10 @@ export const site = {
   hours: "Mon - Sat, 9:00am - 6:00pm",
   instagramHandle: "@sticheroyale", // TODO: your real Instagram handle
 
+  // Date of your next product drop, e.g. "2027-02-01T10:00:00+01:00".
+  // While this is null the homepage shows no countdown. Only set it to a real date.
+  nextDrop: null as string | null,
+
   // Shipping & policy defaults. Change to match how you actually operate.
   freeShippingThreshold: 250000,
   deliveryFeeKano: 3000,
