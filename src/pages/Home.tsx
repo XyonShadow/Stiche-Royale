@@ -13,10 +13,10 @@ export default function Home() {
   return (
     <>
       <Hero />
-      <TrustStrip />
       <NewArrivals />
       <NativeBanner />
       <BestSellers />
+      <TrustStrip />
       <CategoryGrid />
       <PromoBanner />
       <FeaturedCollections />

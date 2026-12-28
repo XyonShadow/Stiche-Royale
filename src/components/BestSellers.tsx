@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { bestSellers } from "../data/products";
+import { bestSellers, fillRow } from "../data/products";
 import SectionHeading from "./SectionHeading";
 import ProductRail from "./ProductRail";
 
@@ -12,7 +12,7 @@ export default function BestSellers() {
           View all
         </Link>
       </div>
-      <ProductRail products={bestSellers} />
+      <ProductRail products={fillRow(bestSellers)} />
     </section>
   );
 }

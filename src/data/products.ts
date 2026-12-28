@@ -284,3 +284,9 @@ export const categories: Category[] = [
     to: "/bespoke",
   },
 ];
+
+/** Pads a short list with other products so homepage rows always look full. */
+export function fillRow(list: Product[], min = 6): Product[] {
+  const ids = new Set(list.map((p) => p.id));
+  return [...list, ...products.filter((p) => !ids.has(p.id))].slice(0, Math.max(min, list.length));
+}

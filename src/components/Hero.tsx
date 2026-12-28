@@ -65,7 +65,7 @@ export default function Hero() {
   }
 
   return (
-    <section className="relative h-svh min-h-150 overflow-hidden bg-onyx text-cream">
+    <section className="relative h-[88svh] min-h-130 overflow-hidden bg-onyx text-cream">
       {/* Photo underneath: the fallback, and what shows while the video loads */}
       <img
         src={FALLBACK_IMAGE}
