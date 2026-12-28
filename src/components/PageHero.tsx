@@ -16,7 +16,7 @@ type PageHeroProps = {
 export default function PageHero({ eyebrow, title, description, crumbs, children }: PageHeroProps) {
   return (
     <section className="pb-8 pt-32 lg:pt-36">
-      <div className="mx-auto max-w-400 px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-400 px-5 md:px-8 xl:px-16">
         {crumbs && (
           <nav aria-label="Breadcrumb" className="mb-4 flex flex-wrap items-center gap-1 text-[13px] text-ink/55">
             <Link to="/" className="transition-colors hover:text-royal">Home</Link>

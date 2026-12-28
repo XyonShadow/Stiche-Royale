@@ -42,12 +42,12 @@ export default function ProductCard({ product, className = "", dark = false }: P
             src={product.image}
             alt=""
             loading="lazy"
-            className="h-full w-full object-cover transition-transform duration-1000 ease-out group-hover:scale-[1.04]"
+            className="h-full w-full object-cover transition-transform duration-1000 ease-[cubic-bezier(.34,.01,.04,.98)] group-hover:scale-105"
           />
         </Link>
 
         {label && (
-          <span className="pointer-events-none absolute left-0 top-4 bg-cream px-3 py-1 text-[12px] font-medium text-royal">
+          <span className="pointer-events-none absolute left-3 top-3 bg-ink px-2 py-1.5 text-[10px] font-semibold uppercase leading-none tracking-wide text-cream md:left-4 md:top-4 md:text-[11px]">
             {label}
           </span>
         )}

@@ -9,7 +9,7 @@ export default function PromoBanner() {
       <img src={IMAGE} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover object-center" />
       <div className="absolute inset-0 bg-linear-to-t from-onyx/70 via-onyx/10 to-transparent" />
 
-      <div className="relative mx-auto w-full max-w-400 px-4 pb-10 sm:px-6 lg:px-8 lg:pb-14 lg:text-right">
+      <div className="relative mx-auto w-full max-w-400 px-5 pb-10 md:px-8 xl:px-16 lg:pb-14 lg:text-right">
         <h2 className="max-w-xl text-[clamp(2rem,4.5vw,3.75rem)] font-medium leading-[1.05] text-cream lg:ml-auto">
           Made for the occasion.
         </h2>

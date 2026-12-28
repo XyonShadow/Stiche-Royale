@@ -20,7 +20,7 @@ function Inner({ slug }: { slug: string }) {
         description={collection.description}
         crumbs={[{ label: "Collections", to: "/collections" }, { label: collection.name }]}
       />
-      <div className="mx-auto max-w-400 px-4 pb-20 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-400 px-5 pb-20 md:px-8 xl:px-16">
         {items.length === 0 ? (
           <EmptyState
             icon={<PackageOpen size={36} strokeWidth={1.25} />}

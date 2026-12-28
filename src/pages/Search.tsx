@@ -46,7 +46,7 @@ export default function Search() {
         </form>
       </PageHero>
 
-      <div className="mx-auto max-w-400 px-4 pb-20 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-400 px-5 pb-20 md:px-8 xl:px-16">
         {!q ? (
           <p className="text-center text-[15px] text-ink/60">
             Type a product, category or occasion to get started, or{" "}
