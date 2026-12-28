@@ -6,6 +6,8 @@ interface SectionHeadingProps {
   description?: string;
   align?: "left" | "center";
   dark?: boolean;
+  /** "sm" is a quiet one-line title, used above product grids */
+  size?: "md" | "sm";
 }
 
 export default function SectionHeading({
@@ -14,6 +16,7 @@ export default function SectionHeading({
   description,
   align = "left",
   dark = false,
+  size = "md",
 }: SectionHeadingProps) {
   return (
     <div className={clsx("max-w-2xl", align === "center" && "mx-auto text-center")}>
@@ -24,7 +27,8 @@ export default function SectionHeading({
       )}
       <h2
         className={clsx(
-          "text-[clamp(2rem,4vw,3.25rem)] font-medium leading-[1.08]",
+          "font-medium leading-[1.1]",
+          size === "sm" ? "text-[clamp(1.5rem,2.4vw,2rem)]" : "text-[clamp(2rem,4vw,3.25rem)]",
           eyebrow && "mt-3",
           dark ? "text-cream" : "text-ink",
         )}

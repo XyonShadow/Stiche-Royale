@@ -47,11 +47,10 @@ FAQ, checkout and policy pages.
 
 ## Brand colour and logo
 
-- The purple is defined in `src/index.css` (`--color-royal`, `--color-royal-deep`, `--color-royal-light`,
+- The purple and gold are sampled from your logo and defined in `src/index.css` (`--color-royal`, `--color-royal-deep`, `--color-royal-light`,
   `--color-lilac`). Change those values to match your logo exactly and the whole site follows.
-- To use your own logo file, put it in `/public` and set `LOGO_SRC` at the top of `src/components/Logo.tsx`.
-  Until then the site shows a purple "SR" monogram with the wordmark.
-- The browser-tab icon is `public/favicon.svg`.
+- Your logo files are in `public/logo`. To swap them, replace the PNGs there and keep the same names.
+- The browser-tab icon is `public/favicon.png` (and `apple-touch-icon.png` for phones).
 
 ## How orders work right now
 

@@ -100,13 +100,11 @@ function Listing({ section }: { section: Section }) {
   return (
     <>
       <PageHero
-        eyebrow="Shop"
         title={section.title}
-        description={section.description}
         crumbs={[{ label: "Shop" }, { label: section.title }]}
       />
 
-      <div className="mx-auto max-w-350 px-6 py-14 lg:px-12">
+      <div className="mx-auto max-w-400 px-4 pb-20 sm:px-6 lg:px-8">
         {section.items.length === 0 ? (
           <EmptyState
             icon={<PackageOpen size={36} strokeWidth={1.25} />}

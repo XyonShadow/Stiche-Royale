@@ -1,7 +1,6 @@
 import { Link } from "react-router-dom";
 import { FaFacebookF, FaInstagram, FaXTwitter, FaPinterest, FaTiktok } from "react-icons/fa6";
 import { Clock, Mail, MapPin, Phone } from "lucide-react";
-import Logo from "../Logo";
 import { SOCIALS as SOCIAL_URLS, site } from "../../data/site";
 
 const SOCIALS = [
@@ -56,8 +55,8 @@ export default function Footer() {
       <div className="mx-auto max-w-350 px-6 lg:px-12">
         <div className="grid gap-12 pb-16 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
           <div>
-            <Link to="/" aria-label="Stiche Royale home">
-              <Logo tone="light" />
+            <Link to="/" aria-label="Stiche Royale home" className="inline-block">
+              <img src="/logo/full-dark.png" alt="Stitché Royalé" className="w-36" />
             </Link>
             <p className="mt-5 max-w-xs text-[14px] leading-relaxed">
               Refined fashion designed for those who value timeless elegance, exceptional detail, and effortless style.

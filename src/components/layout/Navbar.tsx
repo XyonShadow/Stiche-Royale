@@ -322,7 +322,7 @@ export default function Navbar() {
           )}
           style={{ transitionDelay: open ? "80ms" : "0ms" }}
         >
-          <Logo tone="light" className="[&_span:last-child]:text-xl" />
+          <Logo tone="light" />
           <button
             aria-label="Close menu"
             onClick={() => setOpen(false)}

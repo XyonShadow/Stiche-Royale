@@ -1,42 +1,40 @@
 import clsx from "clsx";
 
-// To use your own logo file: put it in /public (e.g. /public/logo.svg) and set
-// this to "/logo.svg". Leave as null to use the built-in purple monogram + wordmark.
-const LOGO_SRC: string | null = null;
+// Logo files live in /public/logo. To swap them, replace the PNGs there (keep the same names).
+//   mark-light.png      purple monogram, for light backgrounds
+//   mark-dark.png       gold and lavender monogram, for dark backgrounds
+//   wordmark-purple.png / wordmark-light.png   the "Stitché Royalé" lettering in each colour
+//   full-light.png / full-dark.png             the full logo with ornaments
 
 type LogoProps = {
-  /** "light" = cream wordmark for dark/photo backgrounds, "dark" = purple wordmark for light backgrounds */
+  /** "light" = for dark or photo backgrounds, "dark" = for light backgrounds */
   tone?: "light" | "dark";
   className?: string;
   showMark?: boolean;
+  showWordmark?: boolean;
 };
 
-export default function Logo({ tone = "dark", className, showMark = true }: LogoProps) {
-  if (LOGO_SRC) {
-    return <img src={LOGO_SRC} alt="Stiche Royale" className={clsx("h-9 w-auto", className)} />;
-  }
+export default function Logo({ tone = "dark", className, showMark = true, showWordmark = true }: LogoProps) {
+  const onLight = tone === "dark";
 
   return (
     <span className={clsx("inline-flex items-center gap-3", className)}>
       {showMark && (
-        <span
-          aria-hidden="true"
-          className={clsx(
-            "flex h-9 w-9 items-center justify-center max-[430px]:hidden font-display text-[15px] font-semibold tracking-wider transition-colors duration-300",
-            tone === "dark" ? "bg-royal text-cream" : "border border-cream/60 text-cream",
-          )}
-        >
-          SR
-        </span>
+        <img
+          src={onLight ? "/logo/mark-light.png" : "/logo/mark-dark.png"}
+          alt=""
+          width={360}
+          height={360}
+          className="h-10 w-auto sm:h-11"
+        />
       )}
-      <span
-        className={clsx(
-          "whitespace-nowrap font-display text-[17px] font-medium tracking-[0.16em] transition-colors duration-300 sm:text-[24px] sm:tracking-[0.18em]",
-          tone === "dark" ? "text-royal" : "text-cream",
-        )}
-      >
-        STICHE ROYALE
-      </span>
+      {showWordmark && (
+        <img
+          src={onLight ? "/logo/wordmark-purple.png" : "/logo/wordmark-light.png"}
+          alt="Stitché Royalé"
+          className="h-4.5 w-auto max-[430px]:hidden sm:h-5.5"
+        />
+      )}
     </span>
   );
 }

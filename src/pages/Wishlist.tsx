@@ -23,7 +23,7 @@ export default function Wishlist() {
         description="Pieces you've saved. They're stored on this device."
         crumbs={[{ label: "Wishlist" }]}
       />
-      <div className="mx-auto max-w-350 px-6 py-14 lg:px-12">
+      <div className="mx-auto max-w-400 px-4 pb-20 sm:px-6 lg:px-8">
         {saved.length === 0 ? (
           <EmptyState
             icon={<Heart size={36} strokeWidth={1.25} />}

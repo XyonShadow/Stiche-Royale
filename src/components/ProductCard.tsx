@@ -91,25 +91,19 @@ export default function ProductCard({ product, className = "", dark = false }: P
         />
       </div>
 
-      {/* Details */}
-      <Link to={url} className="mt-4 flex items-start justify-between gap-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-royal-light">
-        <div className="min-w-0">
-          <h3
-            className={`font-body text-[15px] font-medium leading-snug transition-colors ${
-              dark ? "text-cream group-hover:text-gold-light" : "text-ink group-hover:text-royal"
-            }`}
-          >
-            {product.name}
-          </h3>
-          <p className={`mt-1 text-[13px] ${dark ? "text-cream/55" : "text-ink/55"}`}>{product.category}</p>
-        </div>
-
-        <div className="shrink-0 text-right">
-          <p className={`text-[15px] font-medium ${dark ? "text-gold-light" : "text-ink"}`}>
-            {formatNaira(product.price)}
-          </p>
-          {onSale && <p className="text-[13px] text-ink/40 line-through">{formatNaira(product.compareAtPrice!)}</p>}
-        </div>
+      {/* Details: just the name and price, kept small so the garment leads */}
+      <Link to={url} className="mt-3 block focus:outline-none focus-visible:ring-2 focus-visible:ring-royal-light">
+        <h3
+          className={`font-body text-[13px] font-medium leading-snug transition-colors ${
+            dark ? "text-cream group-hover:text-gold-light" : "text-ink group-hover:text-royal"
+          }`}
+        >
+          {product.name}
+        </h3>
+        <p className={`mt-0.5 text-[13px] ${dark ? "text-gold-light" : "text-ink/70"}`}>
+          {formatNaira(product.price)}
+          {onSale && <span className="ml-2 text-ink/40 line-through">{formatNaira(product.compareAtPrice!)}</span>}
+        </p>
       </Link>
     </article>
   );

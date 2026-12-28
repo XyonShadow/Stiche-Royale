@@ -4,14 +4,14 @@
   --font-display: "Bodoni Moda", "Didot", Georgia, serif;
   --font-body: "DM Sans", system-ui, sans-serif;
 
-  /* Brand purple. Change these to match your logo exactly. */
-  --color-royal: #5b2a8f;
-  --color-royal-deep: #33145a;
-  --color-royal-light: #a982d8;
-  --color-lilac: #e6dcf3;
+  /* Brand purple and gold, sampled from the supplied logo. */
+  --color-royal: #6d3f9e;
+  --color-royal-deep: #3b1d5e;
+  --color-royal-light: #b49ad8;
+  --color-lilac: #ece4f6;
 
   --color-gold: #b88a2e;
-  --color-gold-light: #d9b25a;
+  --color-gold-light: #d3ab52;
 
   /* Neutrals are tinted toward the brand purple so everything feels related. */
   --color-cream: #f7f4fa;
