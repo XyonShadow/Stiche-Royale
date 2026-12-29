@@ -47,7 +47,7 @@ export default function HomeFAQ() {
   ];
 
   return (
-    <section className="mx-auto grid max-w-350 gap-12 px-6 py-24 lg:grid-cols-[1fr_1.4fr] lg:gap-20 lg:px-12 lg:py-28">
+    <section className="mx-auto grid max-w-350 gap-12 px-6 py-24 lg:grid-cols-[1fr_1.4fr] lg:gap-20 lg:px-12 lg:py-40">
       <Reveal>
         <SectionHeading eyebrow="Before you order" title="Questions we hear most" />
         <Link to="/faq" className="link-arrow mt-8 text-ink">

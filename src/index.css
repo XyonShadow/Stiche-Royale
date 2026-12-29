@@ -51,6 +51,31 @@ button {
   }
 }
 
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes scroll-cue {
+  0% {
+    transform: scaleY(0);
+    transform-origin: top;
+  }
+  45% {
+    transform: scaleY(1);
+    transform-origin: top;
+  }
+  55% {
+    transform: scaleY(1);
+    transform-origin: bottom;
+  }
+  100% {
+    transform: scaleY(0);
+    transform-origin: bottom;
+  }
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
@@ -100,11 +125,41 @@ button {
     border-top: 1px solid rgb(36 26 48 / 14%);
   }
 
-  /* Short sentence-case lead-in above a heading. */
+  /* Short lead-in above a heading: small caps with a gold diamond. */
   .eyebrow {
-    @apply inline-flex items-center text-[13px] font-medium;
+    @apply inline-flex items-center gap-2.5 text-[11px] font-medium uppercase;
     color: var(--color-royal);
-    letter-spacing: 0.01em;
+    letter-spacing: 0.24em;
+  }
+
+  .eyebrow::before {
+    content: "◆";
+    font-size: 7px;
+    color: var(--color-gold);
+    transform: translateY(-0.5px);
+  }
+
+  /* Chapter marker: a big italic numeral beside a hairline. */
+  .chapter-mark {
+    @apply mb-5 flex items-center gap-4 text-[11px] font-medium uppercase;
+    color: var(--color-royal);
+    letter-spacing: 0.24em;
+  }
+
+  .chapter-mark > span:first-child {
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    font-style: italic;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  .chapter-mark::after {
+    content: "";
+    height: 1px;
+    width: 3.5rem;
+    background: currentColor;
+    opacity: 0.35;
   }
 
   .btn-primary,
@@ -225,6 +280,35 @@ button {
     animation: slow-zoom 22s ease-in-out infinite alternate;
   }
 
+  .animate-scroll-cue {
+    animation: scroll-cue 2.4s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+  }
+
+  /* Seamless marquee: two identical halves, translate by half the track. */
+  .marquee {
+    overflow: hidden;
+  }
+
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marquee 38s linear infinite;
+  }
+
+  .marquee:hover .marquee-track {
+    animation-play-state: paused;
+  }
+
+  /* Editorial drop cap for story-style paragraphs. */
+  .drop-cap::first-letter {
+    font-family: var(--font-display);
+    float: left;
+    margin: 0.35rem 0.6rem 0 0;
+    font-size: 3.6em;
+    line-height: 0.85;
+    color: var(--color-gold-light);
+  }
+
   .animate-reveal {
     animation: reveal 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
@@ -237,6 +321,7 @@ button {
     animation: reveal 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
   }
 }
+
 
 /* Product rail: a swipeable row where the next card peeks in, so the screen is always full of product. */
 .product-rail {
@@ -264,7 +349,7 @@ button {
 }
 @media (min-width: 1400px) { .product-rail { --n: 5; } }
 
-/* Homepage rails: bigger cards, and the next one always peeks. */
+/* Homepage rail: bigger cards, and the next one always peeks. */
 .product-rail--home { --n: 2.15; }
 @media (min-width: 768px) { .product-rail--home { --n: 2.5; } }
 @media (min-width: 992px) { .product-rail--home { --n: 3.25; } }

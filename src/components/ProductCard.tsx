@@ -88,18 +88,9 @@ export default function ProductCard({ product, className = "", dark = false, sho
         )}
       </Link>
 
-      {/* Quick add sits under the details, never over the garment */}
+      {/* Size buttons sit under the details, never over the garment */}
       {!soldOut && (
         <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1">
-          <p role="status" className="flex items-center gap-1 text-[11px] text-ink/50">
-            {addedSize ? (
-              <>
-                <Check size={12} className="text-royal" /> Added, size {addedSize}
-              </>
-            ) : (
-              "Quick add"
-            )}
-          </p>
           {product.sizes.map((sz) => (
             <button
               key={sz}
@@ -111,6 +102,13 @@ export default function ProductCard({ product, className = "", dark = false, sho
               {sz}
             </button>
           ))}
+          <span role="status" className="flex items-center gap-1 text-[11px] text-ink/50">
+            {addedSize && (
+              <>
+                <Check size={12} className="text-royal" /> Added, size {addedSize}
+              </>
+            )}
+          </span>
         </div>
       )}
     </article>

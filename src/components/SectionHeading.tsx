@@ -2,6 +2,8 @@ import clsx from "clsx";
 
 interface SectionHeadingProps {
   eyebrow?: string;
+  /** Chapter-style numeral, e.g. "01", shown above the title */
+  index?: string;
   title: string;
   description?: string;
   align?: "left" | "center";
@@ -12,6 +14,7 @@ interface SectionHeadingProps {
 
 export default function SectionHeading({
   eyebrow,
+  index,
   title,
   description,
   align = "left",
@@ -20,6 +23,12 @@ export default function SectionHeading({
 }: SectionHeadingProps) {
   return (
     <div className={clsx("max-w-2xl", align === "center" && "mx-auto text-center")}>
+      {index && (
+        <p className={clsx("chapter-mark", align === "center" && "justify-center", dark && "text-gold-light")}>
+          <span>{index}</span>
+          <span className="sr-only">Chapter</span>
+        </p>
+      )}
       {eyebrow && (
         <span className={clsx("eyebrow", align === "center" && "justify-center", dark && "text-gold-light")}>
           {eyebrow}

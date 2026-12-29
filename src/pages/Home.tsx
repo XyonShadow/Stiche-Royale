@@ -1,23 +1,23 @@
 import Hero from "../components/Hero";
+import Marquee from "../components/Marquee";
 import TrustStrip from "../components/TrustStrip";
-import CategoryGrid from "../components/CategoryGrid";
 import FeaturedCollections from "../components/FeaturedCollections";
 import NewArrivals from "../components/NewArrivals";
 import PromoBanner from "../components/PromoBanner";
 import BestSellers from "../components/BestSellers";
+import BrandStory from "../components/BrandStory";
 import Newsletter from "../components/Newsletter";
-import NativeBanner from "../components/NativeBanner";
 import HomeFAQ from "../components/HomeFAQ";
 
 export default function Home() {
   return (
     <>
       <Hero />
+      <Marquee />
       <NewArrivals />
-      <NativeBanner />
       <BestSellers />
+      <BrandStory />
       <TrustStrip />
-      <CategoryGrid />
       <PromoBanner />
       <FeaturedCollections />
       <HomeFAQ />

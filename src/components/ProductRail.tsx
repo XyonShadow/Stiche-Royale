@@ -1,6 +1,5 @@
 import { useRef } from "react";
-import { Link } from "react-router-dom";
-import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import type { Product } from "../data/products";
 import ProductCard from "./ProductCard";
 
@@ -8,54 +7,29 @@ type Ratio = "std" | "tall" | "xtall" | "square";
 
 interface ProductRailProps {
   products: Product[];
-  /** Image shape for every card, or a list that repeats across the row */
-  ratio?: Ratio | Ratio[];
-  /** Drop every other card lower for a staggered row */
-  stagger?: boolean;
-  /** Bottom-align cards of different heights */
-  alignEnd?: boolean;
+  /** Image shape for every card */
+  ratio?: Ratio;
   showPrice?: boolean;
-  /** Final tile that links to the full list. It is the "hidden" item you swipe to. */
-  viewAllTo?: string;
-  viewAllLabel?: string;
 }
 
 // Swipeable row: cards fill the screen edge to edge and the next one peeks in.
 export default function ProductRail({
   products,
-  ratio = "std",
-  stagger = false,
-  alignEnd = false,
+  ratio = "xtall",
   showPrice = true,
-  viewAllTo,
-  viewAllLabel = "View all",
 }: ProductRailProps) {
   const ref = useRef<HTMLDivElement>(null);
   const scroll = (dir: 1 | -1) => {
     const el = ref.current;
     if (el) el.scrollBy({ left: dir * el.clientWidth * 0.8, behavior: "smooth" });
   };
-  const ratios = Array.isArray(ratio) ? ratio : [ratio];
 
   return (
-    <div className="relative mt-6">
-      <div ref={ref} className={`product-rail product-rail--home ${alignEnd ? "items-end" : "items-start"} ${stagger ? "pb-12" : ""}`}>
-        {products.map((p, i) => (
-          <div key={p.id} className={stagger && i % 2 === 1 ? "mt-12" : ""}>
-            <ProductCard product={p} ratio={ratios[i % ratios.length]} showPrice={showPrice} />
-          </div>
+    <div className="relative mt-10">
+      <div ref={ref} className="product-rail product-rail--home">
+        {products.map((p) => (
+          <ProductCard key={p.id} product={p} ratio={ratio} showPrice={showPrice} />
         ))}
-        {viewAllTo && (
-          <Link
-            to={viewAllTo}
-            className={`group flex aspect-3/4 flex-col justify-between bg-royal-deep p-5 text-cream transition-colors hover:bg-royal ${
-              stagger && products.length % 2 === 1 ? "mt-12" : ""
-            }`}
-          >
-            <span className="text-[clamp(1.5rem,2vw,2rem)] font-medium leading-tight">{viewAllLabel}</span>
-            <ArrowRight size={28} strokeWidth={1.25} className="transition-transform duration-500 group-hover:translate-x-2" />
-          </Link>
-        )}
       </div>
       {(["prev", "next"] as const).map((d) => (
         <button

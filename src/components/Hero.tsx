@@ -1,8 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { Pause, Play } from "lucide-react";
-import { products } from "../data/products";
-import { formatNaira } from "../lib/format";
 import { site } from "../data/site";
 
 // To use your own hero video, put the file in /public and keep these names:
@@ -50,7 +48,6 @@ export default function Hero() {
   );
 
   const drop = useCountdown(site.nextDrop);
-  const featured = products.find((p) => p.isNew) ?? products[0];
 
   function togglePlayback() {
     const v = videoRef.current;
@@ -97,17 +94,18 @@ export default function Hero() {
 
       <div className="relative z-10 mx-auto flex h-full max-w-350 flex-col justify-end gap-8 px-6 pb-10 pt-40 lg:flex-row lg:items-end lg:justify-between lg:px-12 lg:pb-14">
         <div>
+          <p className="eyebrow mb-6 text-gold-light">The debut edit</p>
           <h1 className="max-w-3xl text-[clamp(2.75rem,7vw,6rem)] font-medium leading-[0.98] text-cream">
-            Cut in Kano.
+            Made to be
             <br />
-            Worn everywhere.
+            <em className="font-display italic text-gold-light">royale</em>.
           </h1>
           <div className="mt-8 flex flex-wrap items-center gap-5">
             <Link to="/shop/new" className="btn-cream">
-              Shop new in
+              Shop new arrivals
             </Link>
             <Link to="/bespoke" className="link-arrow text-cream">
-              Bespoke
+              Book a fitting
             </Link>
           </div>
         </div>
@@ -130,35 +128,23 @@ export default function Hero() {
             </a>
           )}
 
-          <div className="flex items-center gap-4">
-            {!videoFailed && (
-              <button
-                type="button"
-                onClick={togglePlayback}
-                aria-label={paused ? "Play background video" : "Pause background video"}
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-cream/40 text-cream transition-colors hover:bg-cream hover:text-onyx"
-              >
-                {paused ? <Play size={15} /> : <Pause size={15} />}
-              </button>
-            )}
-
-            {featured && (
-              <Link
-                to={`/products/${featured.id}`}
-                className="group flex items-center gap-3 bg-cream p-2.5 pr-4 text-ink transition-transform duration-500 hover:-translate-y-0.5"
-              >
-                <img src={featured.image} alt="" className="h-14 w-11 shrink-0 bg-stone object-cover" />
-                <span className="min-w-0">
-                  <span className="block text-[12px] text-royal">Just in</span>
-                  <span className="block text-[14px] font-medium leading-snug group-hover:text-royal">
-                    {featured.name}
-                  </span>
-                  <span className="block text-[13px] text-ink/65">{formatNaira(featured.price)}</span>
-                </span>
-              </Link>
-            )}
-          </div>
+          {!videoFailed && (
+            <button
+              type="button"
+              onClick={togglePlayback}
+              aria-label={paused ? "Play background video" : "Pause background video"}
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-cream/40 text-cream transition-colors hover:bg-cream hover:text-onyx"
+            >
+              {paused ? <Play size={15} /> : <Pause size={15} />}
+            </button>
+          )}
         </div>
+      </div>
+
+      {/* Scroll cue */}
+      <div className="absolute bottom-6 left-1/2 z-10 hidden -translate-x-1/2 flex-col items-center gap-2 lg:flex" aria-hidden="true">
+        <span className="text-[10px] font-medium uppercase tracking-[0.3em] text-cream/50">Scroll</span>
+        <span className="block h-10 w-px animate-scroll-cue bg-gradient-to-b from-cream/70 to-transparent" />
       </div>
     </section>
   );

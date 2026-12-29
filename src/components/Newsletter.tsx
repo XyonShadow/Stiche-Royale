@@ -14,13 +14,19 @@ export default function Newsletter() {
   return (
     <section id="newsletter" className="relative scroll-mt-24 overflow-hidden bg-royal text-cream">
       <div className="grain-overlay" />
-      <Reveal className="relative mx-auto grid max-w-350 items-center gap-10 px-6 py-20 lg:grid-cols-[1.1fr_1fr] lg:gap-20 lg:px-12 lg:py-24">
+      <Reveal className="relative mx-auto grid max-w-350 items-center gap-10 px-6 py-24 lg:grid-cols-[1.1fr_1fr] lg:gap-20 lg:px-12 lg:py-40">
         <div>
+          <p className="eyebrow mb-5 text-gold-light">The mailing list</p>
           <h2 className="text-[clamp(2rem,4vw,3.25rem)] font-medium leading-[1.08] text-cream">
-            Hear about new pieces first
+            Hear about new pieces <em className="font-display italic text-gold-light">first</em>
           </h2>
           <p className="mt-4 max-w-md text-[16px] leading-relaxed text-cream/75">
             New drops, restocks and private fittings, sent to your inbox. No spam, and you can leave any time.
+          </p>
+          <p className="mt-6 flex items-center gap-4 text-gold-light/80" aria-hidden="true">
+            <span className="h-px w-10 bg-current opacity-50" />
+            <span className="text-[9px]">◆</span>
+            <span className="h-px w-10 bg-current opacity-50" />
           </p>
         </div>
 

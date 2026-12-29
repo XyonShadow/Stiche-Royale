@@ -10,8 +10,9 @@ export default function NativeBanner() {
       <div className="absolute inset-0 bg-linear-to-t from-onyx/70 via-onyx/10 to-transparent" />
 
       <div className="relative mx-auto w-full max-w-400 px-5 pb-10 md:px-8 xl:px-16 lg:pb-14">
+        <p className="eyebrow mb-5 text-gold-light">The native edit</p>
         <h2 className="max-w-xl text-[clamp(2rem,4.5vw,3.75rem)] font-medium leading-[1.05] text-cream">
-          Heritage, tailored to you.
+          Heritage, <em className="font-display italic text-gold-light">tailored</em> to you.
         </h2>
         <Link to="/shop/native" className="btn-cream mt-6">
           Shop native wear

@@ -116,9 +116,15 @@ export default function Footer() {
           ))}
         </div>
 
+        <div className="overflow-hidden pb-4 pt-14" aria-hidden="true">
+          <p className="whitespace-nowrap text-center font-display text-[clamp(3.5rem,13vw,11rem)] font-light italic leading-[0.9] text-cream/[0.08]">
+            Stiche Royale
+          </p>
+        </div>
+
         <div className="flex flex-col gap-4 border-t border-cream/10 py-8 text-[12px] text-cream/40 sm:flex-row sm:items-center sm:justify-between">
           <p>
-            &copy; {new Date().getFullYear()} Stiche Royale. All rights reserved. Pay by bank transfer, or on delivery in Kano.
+            &copy; {new Date().getFullYear()} Stiche Royale. All rights reserved.
           </p>
           <div className="flex gap-6">
             <Link to="/privacy" className="hover:text-cream/70">Privacy Policy</Link>

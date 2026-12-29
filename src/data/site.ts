@@ -8,8 +8,8 @@ export const site = {
 
   // TODO: replace with your real contact details
   email: "hello@sticheroyale.com",
-  phone: "+234 800 000 0000",
-  whatsapp: "2348000000000", // international format, digits only
+  phone: "+234 810 695 3261",
+  whatsapp: "2348106953261", // international format, digits only
   address: "Kano, Kano State, Nigeria",
   hours: "Mon - Sat, 9:00am - 6:00pm",
   instagramHandle: "@sticheroyale", // TODO: your real Instagram handle
