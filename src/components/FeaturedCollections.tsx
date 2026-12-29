@@ -13,9 +13,9 @@ export default function FeaturedCollections() {
         </Link>
       </div>
 
-      <div className="mt-6 grid gap-3 sm:grid-cols-3 sm:gap-4">
-        {collections.map((col) => (
-          <Link key={col.id} to={`/collections/${col.slug}`} className="group relative block aspect-4/5 overflow-hidden bg-royal-deep">
+      <div className="mt-6 grid items-end gap-3 sm:grid-cols-3 sm:gap-4">
+        {collections.map((col, idx) => (
+          <Link key={col.id} to={`/collections/${col.slug}`} className={`group relative block overflow-hidden bg-royal-deep ${["aspect-3/5", "aspect-4/5", "aspect-2/3"][idx % 3]}`}>
             <img
               src={col.image}
               alt=""

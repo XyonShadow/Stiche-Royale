@@ -263,3 +263,10 @@ button {
   .product-rail { --n: 4; margin-inline: -4rem; padding-inline: 4rem; scroll-padding-inline: 4rem; }
 }
 @media (min-width: 1400px) { .product-rail { --n: 5; } }
+
+/* Homepage rails: bigger cards, and the next one always peeks. */
+.product-rail--home { --n: 2.15; }
+@media (min-width: 768px) { .product-rail--home { --n: 2.5; } }
+@media (min-width: 992px) { .product-rail--home { --n: 3.25; } }
+@media (min-width: 1200px) { .product-rail--home { --n: 3.4; } }
+@media (min-width: 1400px) { .product-rail--home { --n: 4.25; } }

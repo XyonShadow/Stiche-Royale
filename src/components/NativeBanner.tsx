@@ -5,7 +5,7 @@ const IMAGE = "https://images.unsplash.com/photo-1589199051916-92cd36b97ffa?auto
 // Full-width image banner: one headline, one button.
 export default function NativeBanner() {
   return (
-    <section className="relative flex min-h-120 items-end overflow-hidden bg-royal-deep lg:min-h-144">
+    <section className="relative flex min-h-[75svh] items-end overflow-hidden bg-royal-deep lg:min-h-[92svh]">
       <img src={IMAGE} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover object-center" />
       <div className="absolute inset-0 bg-linear-to-t from-onyx/70 via-onyx/10 to-transparent" />
 

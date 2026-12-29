@@ -10,9 +10,15 @@ interface ProductCardProps {
   product: Product;
   className?: string;
   dark?: boolean;
+  /** Hide the price (used on the homepage, where only the pieces and names show) */
+  showPrice?: boolean;
+  /** Image proportions, so rows on the same page can differ */
+  ratio?: "std" | "tall" | "xtall" | "square";
 }
 
-export default function ProductCard({ product, className = "", dark = false }: ProductCardProps) {
+const RATIOS = { std: "aspect-3/4", tall: "aspect-2/3", xtall: "aspect-[3/5]", square: "aspect-square" } as const;
+
+export default function ProductCard({ product, className = "", dark = false, showPrice = true, ratio = "std" }: ProductCardProps) {
   const { addToCart } = useShop();
   const [addedSize, setAddedSize] = useState<string | null>(null);
 
@@ -36,7 +42,7 @@ export default function ProductCard({ product, className = "", dark = false }: P
   return (
     <article className={`group relative ${className}`}>
       {/* Image. Not a tab stop: the title link below goes to the same page. */}
-      <div className="relative aspect-3/4 overflow-hidden bg-stone">
+      <div className={`relative ${RATIOS[ratio]} overflow-hidden bg-stone`}>
         <Link to={url} tabIndex={-1} aria-hidden="true" className="block h-full w-full">
           <img
             src={product.image}
@@ -52,36 +58,10 @@ export default function ProductCard({ product, className = "", dark = false }: P
           </span>
         )}
 
-        {soldOut ? (
+        {soldOut && (
           <span className="pointer-events-none absolute inset-x-0 bottom-0 bg-onyx/85 py-2 text-center text-[13px] text-cream">
             Sold out
           </span>
-        ) : (
-          /* Quick add: slides up on hover or keyboard focus (hidden on touch screens) */
-          <div className="absolute inset-x-0 bottom-0 translate-y-full bg-cream/95 px-3 pb-3 pt-2.5 backdrop-blur transition-transform duration-500 group-focus-within:translate-y-0 group-hover:translate-y-0 [@media(hover:none)]:hidden">
-            <p role="status" className="flex items-center gap-1.5 text-[12px] text-ink/60">
-              {addedSize ? (
-                <>
-                  <Check size={13} className="text-royal" /> Added to bag, size {addedSize}
-                </>
-              ) : (
-                "Quick add: choose a size"
-              )}
-            </p>
-            <div className="mt-2 flex flex-wrap gap-1.5">
-              {product.sizes.map((s) => (
-                <button
-                  key={s}
-                  type="button"
-                  onClick={() => quickAdd(s)}
-                  aria-label={`Add ${product.name} in size ${s} to bag`}
-                  className="min-w-9 border border-ink/25 px-2 py-1 text-[12px] text-ink transition-colors hover:border-royal hover:bg-royal hover:text-cream"
-                >
-                  {s}
-                </button>
-              ))}
-            </div>
-          </div>
         )}
 
         <WishlistButton
@@ -100,11 +80,39 @@ export default function ProductCard({ product, className = "", dark = false }: P
         >
           {product.name}
         </h3>
-        <p className={`mt-0.5 text-[13px] ${dark ? "text-gold-light" : "text-ink/70"}`}>
-          {formatNaira(product.price)}
-          {onSale && <span className="ml-2 text-ink/40 line-through">{formatNaira(product.compareAtPrice!)}</span>}
-        </p>
+        {showPrice && (
+          <p className={`mt-0.5 text-[13px] ${dark ? "text-gold-light" : "text-ink/70"}`}>
+            {formatNaira(product.price)}
+            {onSale && <span className="ml-2 text-ink/40 line-through">{formatNaira(product.compareAtPrice!)}</span>}
+          </p>
+        )}
       </Link>
+
+      {/* Quick add sits under the details, never over the garment */}
+      {!soldOut && (
+        <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1">
+          <p role="status" className="flex items-center gap-1 text-[11px] text-ink/50">
+            {addedSize ? (
+              <>
+                <Check size={12} className="text-royal" /> Added, size {addedSize}
+              </>
+            ) : (
+              "Quick add"
+            )}
+          </p>
+          {product.sizes.map((sz) => (
+            <button
+              key={sz}
+              type="button"
+              onClick={() => quickAdd(sz)}
+              aria-label={`Add ${product.name} in size ${sz} to bag`}
+              className="min-w-7 border border-ink/20 px-1.5 py-0.5 text-[11px] text-ink transition-colors hover:border-ink hover:bg-ink hover:text-cream"
+            >
+              {sz}
+            </button>
+          ))}
+        </div>
+      )}
     </article>
   );
 }

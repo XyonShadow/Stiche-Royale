@@ -5,7 +5,7 @@ const IMAGE = "https://images.unsplash.com/photo-1772384480623-53b9cded0033?auto
 // Second full-width banner, mirrored so the page does not repeat itself.
 export default function PromoBanner() {
   return (
-    <section className="relative flex min-h-120 items-end overflow-hidden bg-royal-deep lg:min-h-144">
+    <section className="relative flex min-h-[60svh] items-end overflow-hidden bg-royal-deep lg:min-h-[70svh]">
       <img src={IMAGE} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover object-center" />
       <div className="absolute inset-0 bg-linear-to-t from-onyx/70 via-onyx/10 to-transparent" />
 
