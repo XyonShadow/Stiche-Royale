@@ -77,3 +77,13 @@ Home, Men / Women / Native / Occasion / Accessories / New / Sale / Best Sellers 
 detail, Collections and collection pages, Search, Bespoke, Bag, Checkout, Order confirmation, Wishlist,
 Account, Our Story, Journal and articles, Craftsmanship, Careers, Press, Contact, FAQs, Size guide,
 Shipping & returns, Care instructions, Privacy, Terms and a 404 page.
+
+## AI chat assistant
+
+The chat bubble talks to `api/chat.ts`, a Vercel serverless function that asks Claude for the reply (it already knows your products from `src/data/products.ts` and your policies from `src/data/site.ts`).
+
+1. Create an API key at console.anthropic.com and set a monthly spend limit there.
+2. In Vercel: Project > Settings > Environment Variables, add `ANTHROPIC_API_KEY`, then redeploy.
+3. Optional: `CHAT_MODEL` to pick a different model (default `claude-haiku-5-5`, the cheapest).
+
+Until the key is set the bubble opens but replies "can't answer right now" with a WhatsApp link. `npm run dev` does not run `/api`; use `npx vercel dev` to try the chat locally.

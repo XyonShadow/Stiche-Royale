@@ -2,19 +2,20 @@ import { useEffect, useRef, useState } from "react";
 import { MessageCircle, Send, X } from "lucide-react";
 import { site, whatsappLink } from "../data/site";
 
-type Msg = { from: "us" | "you"; text: string };
+type Msg = { role: "user" | "assistant"; content: string };
 
-const QUICK = ["Help me find my size", "Track my order", "Bespoke enquiry", "Delivery and returns"];
+const QUICK = ["Help me find my size", "What's good for a wedding?", "How does delivery work?", "Tell me about bespoke"];
+const GREETING: Msg = { role: "assistant", content: `Hi, welcome to ${site.name}. Ask me anything about our pieces, sizing, delivery or bespoke orders.` };
 
-const GREETING: Msg = { from: "us", text: `Hi, welcome to ${site.name}. What can we help you with?` };
-
-// A Shopify-Inbox-style chat bubble. There is no live agent behind it: sending a
-// message opens WhatsApp with the text filled in, so the conversation continues there.
+// Chat with an AI shopping assistant. Replies come from /api/chat (see api/chat.ts),
+// which holds the API key on the server. Nothing is stored beyond this browser tab.
 export default function ChatWidget() {
   const [open, setOpen] = useState(false);
   const [nudge, setNudge] = useState(false);
   const [msgs, setMsgs] = useState<Msg[]>([GREETING]);
   const [text, setText] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [failed, setFailed] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
   const endRef = useRef<HTMLDivElement>(null);
 
@@ -33,7 +34,7 @@ export default function ChatWidget() {
   useEffect(() => {
     if (open) inputRef.current?.focus();
     endRef.current?.scrollIntoView({ block: "end" });
-  }, [open, msgs]);
+  }, [open, msgs, busy]);
 
   useEffect(() => {
     if (!open) return;
@@ -42,16 +43,29 @@ export default function ChatWidget() {
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
 
-  function send(message: string) {
+  async function send(message: string) {
     const m = message.trim();
-    if (!m) return;
-    setMsgs((cur) => [
-      ...cur,
-      { from: "you", text: m },
-      { from: "us", text: "Thanks. We're opening WhatsApp so we can carry on there." },
-    ]);
+    if (!m || busy) return;
+    const next: Msg[] = [...msgs, { role: "user", content: m }];
+    setMsgs(next);
     setText("");
-    window.open(whatsappLink(m), "_blank", "noopener,noreferrer");
+    setFailed(false);
+    setBusy(true);
+    try {
+      const res = await fetch("/api/chat", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ messages: next.slice(1) }), // skip the canned greeting
+      });
+      const data = (await res.json()) as { reply?: string; error?: string };
+      if (!res.ok || !data.reply) throw new Error(data.error || "failed");
+      setMsgs((cur) => [...cur, { role: "assistant", content: data.reply! }]);
+    } catch {
+      setFailed(true);
+      setMsgs((cur) => [...cur, { role: "assistant", content: "Sorry, I can't answer right now. Please try again in a moment." }]);
+    } finally {
+      setBusy(false);
+    }
   }
 
   return (
@@ -65,7 +79,7 @@ export default function ChatWidget() {
           <header className="flex items-center justify-between bg-royal px-4 py-3.5 text-cream">
             <div>
               <p className="text-[15px] font-medium">{site.name}</p>
-              <p className="text-[12px] text-cream/75">Chat with us. We reply on WhatsApp.</p>
+              <p className="text-[12px] text-cream/75">AI assistant. It can make mistakes.</p>
             </div>
             <button type="button" onClick={() => setOpen(false)} aria-label="Close chat" className="p-1 hover:opacity-70">
               <X size={20} />
@@ -76,13 +90,18 @@ export default function ChatWidget() {
             {msgs.map((m, i) => (
               <p
                 key={i}
-                className={`max-w-[85%] px-3.5 py-2.5 text-[14px] leading-snug ${
-                  m.from === "you" ? "ml-auto bg-royal text-cream" : "bg-lilac text-ink"
+                className={`max-w-[85%] whitespace-pre-wrap px-3.5 py-2.5 text-[14px] leading-snug ${
+                  m.role === "user" ? "ml-auto bg-royal text-cream" : "bg-lilac text-ink"
                 }`}
               >
-                {m.text}
+                {m.content}
               </p>
             ))}
+            {busy && (
+              <p className="w-fit bg-lilac px-3.5 py-2.5 text-[14px] text-ink/60" aria-label="Typing">
+                <span className="animate-pulse">Typing...</span>
+              </p>
+            )}
             {msgs.length === 1 && (
               <div className="flex flex-wrap gap-2 pt-1">
                 {QUICK.map((q) => (
@@ -97,13 +116,18 @@ export default function ChatWidget() {
                 ))}
               </div>
             )}
+            {failed && (
+              <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="block text-[13px] text-royal underline underline-offset-4">
+                Or message us on WhatsApp
+              </a>
+            )}
             <div ref={endRef} />
           </div>
 
           <form
             onSubmit={(e) => {
               e.preventDefault();
-              send(text);
+              void send(text);
             }}
             className="flex items-center gap-2 border-t border-ink/10 bg-white px-3 py-2.5"
           >
@@ -111,11 +135,12 @@ export default function ChatWidget() {
               ref={inputRef}
               value={text}
               onChange={(e) => setText(e.target.value)}
+              maxLength={500}
               placeholder="Write a message"
               aria-label="Your message"
               className="min-w-0 flex-1 bg-transparent px-1 py-2 text-[14px] outline-none placeholder:text-ink/40"
             />
-            <button type="submit" aria-label="Send message" className="p-2 text-royal hover:text-royal-deep">
+            <button type="submit" disabled={busy || !text.trim()} aria-label="Send message" className="p-2 text-royal hover:text-royal-deep disabled:opacity-40">
               <Send size={18} />
             </button>
           </form>

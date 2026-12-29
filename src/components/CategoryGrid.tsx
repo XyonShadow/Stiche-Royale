@@ -2,18 +2,18 @@ import { Link } from "react-router-dom";
 import { categories } from "../data/products";
 import SectionHeading from "./SectionHeading";
 
-// Bento mosaic: one tall tile, one wide tile, two small ones. Name only.
+// Four equal tall tiles. Name only.
 export default function CategoryGrid() {
   return (
     <section className="mx-auto max-w-400 px-5 py-14 md:px-8 xl:px-16 lg:py-26">
       <SectionHeading title="Shop by category" size="sm" />
 
-      <div className="mt-6 grid grid-cols-2 gap-2 sm:gap-4 lg:h-[88svh] lg:max-h-250 lg:grid-cols-3 lg:grid-rows-2">
+      <div className="mt-6 grid grid-cols-2 gap-2 sm:gap-4 lg:grid-cols-4">
         {categories.map((cat) => (
           <Link
             key={cat.id}
             to={cat.to}
-            className={`group relative block min-h-72 overflow-hidden bg-royal-deep ${cat.gridClass.replace("row-span-2", "row-span-2 min-h-[36rem]").replace("col-span-2", "col-span-2")} lg:min-h-0`}
+            className="group relative block aspect-2/3 overflow-hidden bg-royal-deep"
           >
             <img
               src={cat.image}
